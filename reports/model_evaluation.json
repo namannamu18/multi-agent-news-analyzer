@@ -1,0 +1,211 @@
+{
+  "timestamp": "2026-06-15T22:16:11.239206",
+  "dataset": {
+    "total_articles": 2225,
+    "train_size": 1780,
+    "test_size": 445,
+    "categories": [
+      "business",
+      "entertainment",
+      "politics",
+      "sport",
+      "tech"
+    ],
+    "distribution": {
+      "sport": 511,
+      "business": 510,
+      "politics": 417,
+      "tech": 401,
+      "entertainment": 386
+    }
+  },
+  "tfidf": {
+    "max_features": 10000,
+    "ngram_range": [
+      1,
+      2
+    ],
+    "vocabulary_size": 10000
+  },
+  "svm": {
+    "kernel": "linear",
+    "C": 1.0,
+    "accuracy": 0.9933,
+    "precision": 0.9933,
+    "recall": 0.9933,
+    "f1_score": 0.9932,
+    "training_time_seconds": 0.17,
+    "classification_report": {
+      "business": {
+        "precision": 1.0,
+        "recall": 0.9803921568627451,
+        "f1-score": 0.9900990099009901,
+        "support": 102.0
+      },
+      "entertainment": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1-score": 1.0,
+        "support": 77.0
+      },
+      "politics": {
+        "precision": 0.9880952380952381,
+        "recall": 0.9880952380952381,
+        "f1-score": 0.9880952380952381,
+        "support": 84.0
+      },
+      "sport": {
+        "precision": 0.9902912621359223,
+        "recall": 1.0,
+        "f1-score": 0.9951219512195122,
+        "support": 102.0
+      },
+      "tech": {
+        "precision": 0.9876543209876543,
+        "recall": 1.0,
+        "f1-score": 0.9937888198757764,
+        "support": 80.0
+      },
+      "accuracy": 0.9932584269662922,
+      "macro avg": {
+        "precision": 0.993208164243763,
+        "recall": 0.9936974789915967,
+        "f1-score": 0.9934210038183033,
+        "support": 445.0
+      },
+      "weighted avg": {
+        "precision": 0.9933079874536549,
+        "recall": 0.9932584269662922,
+        "f1-score": 0.9932486373580973,
+        "support": 445.0
+      }
+    },
+    "confusion_matrix": [
+      [
+        100,
+        0,
+        1,
+        1,
+        0
+      ],
+      [
+        0,
+        77,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        83,
+        0,
+        1
+      ],
+      [
+        0,
+        0,
+        0,
+        102,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        80
+      ]
+    ]
+  },
+  "naive_bayes": {
+    "alpha": 0.1,
+    "accuracy": 0.9865,
+    "precision": 0.9868,
+    "recall": 0.9865,
+    "f1_score": 0.9865,
+    "training_time_seconds": 0.01,
+    "classification_report": {
+      "business": {
+        "precision": 1.0,
+        "recall": 0.9607843137254902,
+        "f1-score": 0.98,
+        "support": 102.0
+      },
+      "entertainment": {
+        "precision": 0.9871794871794872,
+        "recall": 1.0,
+        "f1-score": 0.9935483870967742,
+        "support": 77.0
+      },
+      "politics": {
+        "precision": 0.9761904761904762,
+        "recall": 0.9761904761904762,
+        "f1-score": 0.9761904761904762,
+        "support": 84.0
+      },
+      "sport": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1-score": 1.0,
+        "support": 102.0
+      },
+      "tech": {
+        "precision": 0.963855421686747,
+        "recall": 1.0,
+        "f1-score": 0.9815950920245399,
+        "support": 80.0
+      },
+      "accuracy": 0.9865168539325843,
+      "macro avg": {
+        "precision": 0.985445077011342,
+        "recall": 0.9873949579831933,
+        "f1-score": 0.986266791062358,
+        "support": 445.0
+      },
+      "weighted avg": {
+        "precision": 0.9867893353882253,
+        "recall": 0.9865168539325843,
+        "f1-score": 0.9864962543110445,
+        "support": 445.0
+      }
+    },
+    "confusion_matrix": [
+      [
+        98,
+        0,
+        2,
+        0,
+        2
+      ],
+      [
+        0,
+        77,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        1,
+        82,
+        0,
+        1
+      ],
+      [
+        0,
+        0,
+        0,
+        102,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        80
+      ]
+    ]
+  }
+}

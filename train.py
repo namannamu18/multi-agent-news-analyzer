@@ -1,7 +1,7 @@
 """
 Model Training Script for Multi-Agent News Analyzer.
 
-Trains TF-IDF + SVM and TF-IDF + Naive Bayes classifiers on the BBC News dataset.
+Trains TF-IDF + Logistic Regression and TF-IDF + Naive Bayes classifiers on the BBC News dataset.
 Saves trained models and evaluation reports.
 
 Usage:
@@ -17,7 +17,8 @@ import pandas as pd
 from datetime import datetime
 
 from sklearn.feature_extraction.text import TfidfVectorizer
-from sklearn.svm import LinearSVC
+
+from sklearn.linear_model import LogisticRegression
 from sklearn.naive_bayes import MultinomialNB
 from sklearn.model_selection import train_test_split, GridSearchCV
 from sklearn.metrics import (
@@ -35,13 +36,13 @@ from utils.config import (
     MODELS_DIR,
     REPORTS_DIR,
     CATEGORIES,
-    SVM_MODEL_FILE,
+    LOGISTIC_REGRESSION_MODEL_FILE,
     NB_MODEL_FILE,
     TFIDF_VECTORIZER_FILE,
     TRAIN_TEST_SPLIT_RATIO,
     RANDOM_STATE,
-    SVM_KERNEL,
-    SVM_C,
+    LOGISTIC_REGRESSION_PENALTY,
+    LOGISTIC_REGRESSION_C,
     TFIDF_MAX_FEATURES,
     TFIDF_NGRAM_RANGE,
 )
@@ -148,37 +149,39 @@ def train_and_evaluate():
     X_test_tfidf = tfidf_vectorizer.transform(X_test)
     logger.info(f"TF-IDF matrix shape: {X_train_tfidf.shape}")
     
-    # ── Step 5: Train SVM ────────────────────────
-    logger.info("\n[Step 5] Training SVM (Linear Kernel)...")
+    # ── Step 5: Train Logistic Regression ────────────────────────
+    logger.info("\n[Step 5] Training Logistic Regression...")
     start_time = time.time()
     
-    svm_model = LinearSVC(
-        C=SVM_C,
-        max_iter=10000,
-        random_state=RANDOM_STATE,
-        class_weight="balanced",
-    )
-    svm_model.fit(X_train_tfidf, y_train)
-    svm_train_time = time.time() - start_time
+    lr_model = LogisticRegression(
+    C=LOGISTIC_REGRESSION_C,
+    penalty=LOGISTIC_REGRESSION_PENALTY,
+    max_iter=5000,
+    random_state=RANDOM_STATE,
+    class_weight="balanced",
+    n_jobs=-1,
+)
+    lr_model.fit(X_train_tfidf, y_train)
+    lr_train_time = time.time() - start_time
     
-    # Evaluate SVM
-    svm_predictions = svm_model.predict(X_test_tfidf)
-    svm_accuracy = accuracy_score(y_test, svm_predictions)
-    svm_precision = precision_score(y_test, svm_predictions, average="weighted")
-    svm_recall = recall_score(y_test, svm_predictions, average="weighted")
-    svm_f1 = f1_score(y_test, svm_predictions, average="weighted")
+    # Evaluate Logistic Regression
+    lr_predictions = lr_model.predict(X_test_tfidf)
+    lr_accuracy = accuracy_score(y_test, lr_predictions)
+    lr_precision = precision_score(y_test, lr_predictions, average="weighted")
+    lr_recall = recall_score(y_test, lr_predictions, average="weighted")
+    lr_f1 = f1_score(y_test, lr_predictions, average="weighted")
     
-    logger.info(f"SVM Training time: {svm_train_time:.2f}s")
-    logger.info(f"SVM Accuracy:  {svm_accuracy:.4f} ({svm_accuracy:.1%})")
-    logger.info(f"SVM Precision: {svm_precision:.4f}")
-    logger.info(f"SVM Recall:    {svm_recall:.4f}")
-    logger.info(f"SVM F1 Score:  {svm_f1:.4f}")
+    logger.info(f"Logistic Regression Training time: {lr_train_time:.2f}s")
+    logger.info(f"Logistic Regression Accuracy:  {lr_accuracy:.4f} ({lr_accuracy:.1%})")
+    logger.info(f"Logistic Regression Precision: {lr_precision:.4f}")
+    logger.info(f"Logistic Regression Recall:    {lr_recall:.4f}")
+    logger.info(f"Logistic Regression F1 Score:  {lr_f1:.4f}")
     
     print("\n" + "=" * 50)
-    print("SVM Classification Report:")
+    print("Logistic Regression Classification Report:")
     print("=" * 50)
-    svm_report = classification_report(y_test, svm_predictions)
-    print(svm_report)
+    lr_report = classification_report(y_test, lr_predictions)
+    print(lr_report)
     
     # ── Step 6: Train Naive Bayes ────────────────
     logger.info("\n[Step 6] Training Naive Bayes (Multinomial)...")
@@ -209,30 +212,30 @@ def train_and_evaluate():
     
     # ── Step 7: Check Performance Threshold ──────
     target_accuracy = 0.85
-    if svm_accuracy < target_accuracy:
+    if lr_accuracy < target_accuracy:
         logger.warning(
-            f"SVM accuracy {svm_accuracy:.1%} below target {target_accuracy:.0%}. "
+            f"Logistic Regression accuracy {lr_accuracy:.1%} below target {target_accuracy:.0%}. "
             f"Attempting hyperparameter tuning..."
         )
-        svm_model, svm_accuracy = _tune_svm(
+        lr_model, lr_accuracy = _tune_logistic_regression(
             X_train_tfidf, X_test_tfidf, y_train, y_test
         )
-        logger.info(f"Tuned SVM Accuracy: {svm_accuracy:.4f} ({svm_accuracy:.1%})")
+        logger.info(f"Tuned Logistic Regression Accuracy: {lr_accuracy:.4f} ({lr_accuracy:.1%})")
     
     # ── Step 8: Save Models ──────────────────────
     logger.info("\n[Step 8] Saving trained models...")
     os.makedirs(MODELS_DIR, exist_ok=True)
     
     tfidf_path = os.path.join(MODELS_DIR, TFIDF_VECTORIZER_FILE)
-    svm_path = os.path.join(MODELS_DIR, SVM_MODEL_FILE)
+    lr_path = os.path.join(MODELS_DIR, LOGISTIC_REGRESSION_MODEL_FILE)
     nb_path = os.path.join(MODELS_DIR, NB_MODEL_FILE)
     
     joblib.dump(tfidf_vectorizer, tfidf_path)
-    joblib.dump(svm_model, svm_path)
+    joblib.dump(lr_model, lr_path)
     joblib.dump(nb_model, nb_path)
     
     logger.info(f"TF-IDF Vectorizer saved to: {tfidf_path}")
-    logger.info(f"SVM Model saved to:         {svm_path}")
+    logger.info(f"Logistic Regression Model saved to: {lr_path}")
     logger.info(f"NB Model saved to:          {nb_path}")
     
     # ── Step 9: Save Evaluation Report ───────────
@@ -251,18 +254,18 @@ def train_and_evaluate():
             "ngram_range": list(TFIDF_NGRAM_RANGE),
             "vocabulary_size": len(tfidf_vectorizer.vocabulary_),
         },
-        "svm": {
-            "kernel": SVM_KERNEL,
-            "C": SVM_C,
-            "accuracy": round(svm_accuracy, 4),
-            "precision": round(svm_precision, 4),
-            "recall": round(svm_recall, 4),
-            "f1_score": round(svm_f1, 4),
-            "training_time_seconds": round(svm_train_time, 2),
+        "logistic_regression": {
+            "C": LOGISTIC_REGRESSION_C,
+            "penalty": LOGISTIC_REGRESSION_PENALTY,
+            "accuracy": round(lr_accuracy, 4),
+            "precision": round(lr_precision, 4),
+            "recall": round(lr_recall, 4),
+            "f1_score": round(lr_f1, 4),
+            "training_time_seconds": round(lr_train_time, 2),
             "classification_report": classification_report(
-                y_test, svm_predictions, output_dict=True
+                y_test, lr_predictions, output_dict=True
             ),
-            "confusion_matrix": confusion_matrix(y_test, svm_predictions).tolist(),
+            "confusion_matrix": confusion_matrix(y_test, lr_predictions).tolist(),
         },
         "naive_bayes": {
             "alpha": 0.1,
@@ -287,45 +290,68 @@ def train_and_evaluate():
     print("\n" + "=" * 60)
     print("TRAINING COMPLETE — SUMMARY")
     print("=" * 60)
-    print(f"  SVM Accuracy:     {svm_accuracy:.1%}  {'✓' if svm_accuracy >= target_accuracy else '✗'}")
+    print(f"  Logistic Regression Accuracy:     {lr_accuracy:.1%}  {'✓' if lr_accuracy >= target_accuracy else '✗'}")
     print(f"  NB Accuracy:      {nb_accuracy:.1%}")
     print(f"  Target:           {target_accuracy:.0%}")
     print(f"  Models saved to:  {MODELS_DIR}")
     print(f"  Report saved to:  {eval_path}")
     print("=" * 60)
     
-    return svm_accuracy, nb_accuracy
+    return lr_accuracy, nb_accuracy
 
 
-def _tune_svm(X_train, X_test, y_train, y_test):
-    """Hyperparameter tuning for SVM if initial accuracy is below threshold."""
-    logger.info("Running GridSearchCV for SVM hyperparameter tuning...")
-    
+def _tune_logistic_regression(X_train, X_test, y_train, y_test):
+    """Hyperparameter tuning for Logistic Regression."""
+
+    logger.info(
+        "Running GridSearchCV for Logistic Regression tuning..."
+    )
+
     param_grid = {
         "C": [0.1, 0.5, 1.0, 5.0, 10.0],
-        "max_iter": [10000],
+        "max_iter": [5000],
     }
-    
+
     grid_search = GridSearchCV(
-        LinearSVC(random_state=RANDOM_STATE, class_weight="balanced"),
+        LogisticRegression(
+            random_state=RANDOM_STATE,
+            class_weight="balanced",
+            n_jobs=-1,
+        ),
         param_grid,
         cv=5,
         scoring="accuracy",
         n_jobs=-1,
         verbose=0,
     )
-    grid_search.fit(X_train, y_train)
-    
-    best_model = grid_search.best_estimator_
-    best_predictions = best_model.predict(X_test)
-    best_accuracy = accuracy_score(y_test, best_predictions)
-    
-    logger.info(f"Best SVM params: {grid_search.best_params_}")
-    logger.info(f"Best SVM CV score: {grid_search.best_score_:.4f}")
-    logger.info(f"Best SVM test accuracy: {best_accuracy:.4f}")
-    
-    return best_model, best_accuracy
 
+    grid_search.fit(X_train, y_train)
+
+    best_model = grid_search.best_estimator_
+
+    best_predictions = best_model.predict(X_test)
+
+    best_accuracy = accuracy_score(
+        y_test,
+        best_predictions
+    )
+
+    logger.info(
+        f"Best Logistic Regression params: "
+        f"{grid_search.best_params_}"
+    )
+
+    logger.info(
+        f"Best CV score: "
+        f"{grid_search.best_score_:.4f}"
+    )
+
+    logger.info(
+        f"Best test accuracy: "
+        f"{best_accuracy:.4f}"
+    )
+
+    return best_model, best_accuracy
 
 if __name__ == "__main__":
     train_and_evaluate()

@@ -428,7 +428,7 @@ def main():
             </div>
             """, unsafe_allow_html=True)
         
-            if cat_conf < 50:
+            if cat_conf < 34:
                 st.warning(
                     "⚠ Low Confidence Classification\n\n"
                     "This article contains characteristics of multiple news "

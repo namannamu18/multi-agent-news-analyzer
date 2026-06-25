@@ -58,7 +58,7 @@ BART_SUMMARIZER_MODEL = "facebook/bart-large-cnn"
 # ──────────────────────────────────────────────
 # Trained Model File Names
 # ──────────────────────────────────────────────
-SVM_MODEL_FILE = "category_svm_v1.joblib"
+LOGISTIC_REGRESSION_MODEL_FILE = "category_lr_v1.joblib"
 NB_MODEL_FILE = "category_nb_v1.joblib"
 TFIDF_VECTORIZER_FILE = "tfidf_vectorizer_v1.joblib"
 
@@ -67,8 +67,8 @@ TFIDF_VECTORIZER_FILE = "tfidf_vectorizer_v1.joblib"
 # ──────────────────────────────────────────────
 TRAIN_TEST_SPLIT_RATIO = 0.20
 RANDOM_STATE = 42
-SVM_KERNEL = "linear"
-SVM_C = 1.0
+LOGISTIC_REGRESSION_PENALTY = "l2"
+LOGISTIC_REGRESSION_C = 1.0
 TFIDF_MAX_FEATURES = 10000
 TFIDF_NGRAM_RANGE = (1, 2)
 

@@ -1,8 +1,8 @@
 """
 Agent 3: Category Classification Agent
 Classifies news articles into: Business, Entertainment, Politics, Sport, Tech.
-Primary: TF-IDF + SVM
-Backup: TF-IDF + Naive Bayes (ONLY if SVM fails)
+Primary: TF-IDF + logistic regression
+Backup: TF-IDF + Naive Bayes (ONLY if Logistic Regression fails)
 """
 
 from agents.base_agent import BaseAgent
@@ -35,18 +35,18 @@ class CategoryClassificationAgent(BaseAgent):
                     "No article text available for classification."
                 )
 
-            # PRIMARY MODEL → SVM
-            category, confidence = self._classify_svm(article_text)
+            # PRIMARY MODEL → Loguistic Regression
+            category, confidence = self._classify_logistic_regression(article_text)
 
             data["category"] = category
             data["category_confidence"] = round(confidence * 100, 1)
-            data["category_model_used"] = "SVM"
+            data["category_model_used"] = "Logistic Regression"
             data["low_confidence_category"] = (
-    round(confidence * 100, 1) < 50
+    round(confidence * 100, 1) < 35
 )
 
             self._succeed(
-                model_used="SVM",
+                model_used="Logistic Regression",
                 confidence=round(confidence * 100, 1)
             )
 
@@ -55,7 +55,7 @@ class CategoryClassificationAgent(BaseAgent):
             # BACKUP MODEL → Naive Bayes
             try:
                 self.logger.error(
-                    f"SVM failed: {e}. Switching to Naive Bayes backup."
+                    f"Logistic Regression failed: {e}. Switching to Naive Bayes backup."
                 )
 
                 category, confidence = self._classify_naive_bayes(
@@ -66,7 +66,7 @@ class CategoryClassificationAgent(BaseAgent):
                 data["category_confidence"] = round(confidence * 100, 1)
                 data["category_model_used"] = "Naive Bayes"
                 data["low_confidence_category"] = (
-    round(confidence * 100, 1) < 50
+    round(confidence * 100, 1) < 35
 )
 
                 self._recover(
@@ -77,7 +77,7 @@ class CategoryClassificationAgent(BaseAgent):
             except Exception as backup_error:
 
                 self._fail(
-                    f"Both SVM and Naive Bayes failed: "
+                    f"Both Logistic Regression and Naive Bayes failed: "
                     f"{e} | {backup_error}"
                 )
 
@@ -90,24 +90,32 @@ class CategoryClassificationAgent(BaseAgent):
 
         return data
 
-    def _classify_svm(self, text: str) -> tuple[str, float]:
+    def _classify_logistic_regression(self, text: str) -> tuple[str, float]:
         """
-        Classify using TF-IDF + SVM.
+        Classify using TF-IDF + Logistic Regression.
         """
 
         vectorizer = model_manager.get_tfidf_vectorizer()
-        svm_model = model_manager.get_svm_model()
+        lr_model = model_manager.get_logistic_regression_model()
+        
 
         tfidf_vector = vectorizer.transform([text])
 
-        prediction = svm_model.predict(tfidf_vector)[0]
+        # prediction = lr_model.predict(tfidf_vector)[0]
 
-        decision = svm_model.decision_function(tfidf_vector)
+        # decision = lr_model.decision_function(tfidf_vector)
+
+        # import numpy as np
+        # from scipy.special import softmax
+
+        # probs = softmax(decision, axis=1)[0]
+
+        # confidence = float(np.max(probs))
+        prediction = lr_model.predict(tfidf_vector)[0]
 
         import numpy as np
-        from scipy.special import softmax
 
-        probs = softmax(decision, axis=1)[0]
+        probs = lr_model.predict_proba(tfidf_vector)[0]
 
         confidence = float(np.max(probs))
 

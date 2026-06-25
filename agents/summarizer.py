@@ -1,7 +1,8 @@
 """
 Agent 6: Summarization Agent
 Generates concise article summaries.
-Primary: TextRank via sumy | Backup: BART (facebook/bart-large-cnn)
+Primary: BART (facebook/bart-large-cnn)
+Backup: TextRank via sumy
 """
 
 from agents.base_agent import BaseAgent
@@ -40,8 +41,8 @@ class SummarizationAgent(BaseAgent):
                 int(article_word_count * SUMMARY_MAX_RATIO)
             )
 
-            # Primary: TextRank
-            summary = self._summarize_textrank(
+            # Primary: BART
+            summary = self._summarize_bart(
                 article_text,
                 target_min,
                 target_max
@@ -49,64 +50,61 @@ class SummarizationAgent(BaseAgent):
 
             summary_word_count = len(summary.split())
 
-            valid_summary = (
-                summary_word_count >= max(20, target_min)
-                and summary_word_count < article_word_count * 0.75
+            minimum_words = min(
+                max(15, target_min),
+                article_word_count // 3
             )
 
-            if valid_summary:
+            valid_summary = bool(summary.strip())
+            if summary.strip():
+
                 data["summary"] = summary
-                data["summary_model_used"] = "TextRank"
+                data["summary_model_used"] = "BART"
 
-                self._succeed(model_used="TextRank")
-
-                self.logger.info(
-                    f"TextRank summary accepted: "
-                    f"{summary_word_count} words "
-                    f"(article: {article_word_count} words)"
-                )
+                self._succeed(model_used="BART")
 
             else:
+
                 self.logger.warning(
-                    f"Poor TextRank summary detected "
+                    f"Poor BART summary detected "
                     f"({summary_word_count}/{article_word_count} words). "
-                    f"Switching to BART."
+                    f"Switching to TextRank."
                 )
 
-                bart_summary = self._summarize_bart(
+                textrank_summary = self._summarize_textrank(
                     article_text,
                     target_min,
                     target_max
                 )
 
-                bart_word_count = len(bart_summary.split())
+                textrank_word_count = len(textrank_summary.split())
 
-                if (
-                    bart_word_count >= max(20, target_min)
-                    and bart_word_count < article_word_count
-                ):
-                    data["summary"] = bart_summary
-                    data["summary_model_used"] = "BART"
+                if  textrank_summary.strip():
 
-                    self._recover(model_used="BART")
+                    data["summary"] = textrank_summary
+                    data["summary_model_used"] = "TextRank"
+
+                    self._recover(model_used="TextRank")
 
                     self.logger.info(
-                        f"BART summary accepted: "
-                        f"{bart_word_count} words"
+                        f"TextRank summary accepted: "
+                        f"{textrank_word_count} words"
                     )
 
                 else:
-                    data["summary"] = summary
-                    data["summary_model_used"] = "TextRank"
 
-                    self._succeed(model_used="TextRank")
+                    data["summary"] = summary
+                    data["summary_model_used"] = "BART"
+
+                    self._succeed(model_used="BART")
 
         except Exception as e:
 
             try:
+
                 self.logger.error(
-                    f"TextRank failed: {e}. "
-                    f"Attempting BART recovery."
+                    f"BART failed: {e}. "
+                    f"Attempting TextRank recovery."
                 )
 
                 article_text = data.get("article_text", "")
@@ -122,21 +120,21 @@ class SummarizationAgent(BaseAgent):
                     int(article_word_count * SUMMARY_MAX_RATIO)
                 )
 
-                bart_summary = self._summarize_bart(
+                textrank_summary = self._summarize_textrank(
                     article_text,
                     target_min,
                     target_max
                 )
 
-                data["summary"] = bart_summary
-                data["summary_model_used"] = "BART"
+                data["summary"] = textrank_summary
+                data["summary_model_used"] = "TextRank"
 
-                self._recover(model_used="BART")
+                self._recover(model_used="TextRank")
 
             except Exception as backup_error:
 
                 self._fail(
-                    f"Both TextRank and BART failed: "
+                    f"Both BART and TextRank failed: "
                     f"{e} | {backup_error}"
                 )
 
@@ -237,7 +235,8 @@ class SummarizationAgent(BaseAgent):
             250,
             max(target_max, min_length + 20)
         )
-
+        print(f"Article words: {len(input_text.split())}")
+        print(f"min_length={min_length}, max_length={max_length}")
         result = pipe(
             input_text,
             max_length=max_length,
@@ -245,4 +244,20 @@ class SummarizationAgent(BaseAgent):
             do_sample=False,
         )
 
-        return result[0]["summary_text"]
+        # return result[0]["summary_text"]
+        summary = result[0]["summary_text"].strip()
+        print(f"BART summary words: {len(summary.split())}")
+        print(summary)
+
+        # Remove incomplete ending if present
+        if not summary.endswith((".", "!", "?")):
+            last_period = max(
+                summary.rfind("."),
+                summary.rfind("!"),
+                summary.rfind("?")
+            )
+
+            if last_period > 0:
+                summary = summary[:last_period + 1]
+
+        return summary

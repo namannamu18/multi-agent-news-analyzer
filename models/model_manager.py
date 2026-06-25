@@ -9,7 +9,7 @@ import os
 from utils.logger import setup_logger
 from utils.config import (
     MODELS_DIR,
-    SVM_MODEL_FILE,
+    LOGISTIC_REGRESSION_MODEL_FILE,
     NB_MODEL_FILE,
     TFIDF_VECTORIZER_FILE,
     DISTILBERT_MODEL,
@@ -58,7 +58,7 @@ class ModelManager:
     def unload_analysis_models(self):
         """Unload analysis models to free memory before Q&A mode."""
         analysis_keys = [
-            "svm", "naive_bayes", "tfidf_vectorizer",
+            "logistic_regression", "naive_bayes", "tfidf_vectorizer",
             "distilbert_sentiment", "keybert", "bart_summarizer",
         ]
         for key in analysis_keys:
@@ -80,13 +80,13 @@ class ModelManager:
             self._register(key, model)
         return self._cache[key]
 
-    def get_svm_model(self):
-        """Load the trained SVM classifier."""
-        key = "svm"
+    def get_logistic_regression_model(self):
+        """Load the trained Logistic Regression classifier."""
+        key = "logistic_regression"
         if key not in self._cache:
-            path = os.path.join(MODELS_DIR, SVM_MODEL_FILE)
+            path = os.path.join(MODELS_DIR, LOGISTIC_REGRESSION_MODEL_FILE)
             if not os.path.exists(path):
-                raise FileNotFoundError(f"SVM model not found at {path}. Run train.py first.")
+                raise FileNotFoundError(f"Logistic Regression model not found at {path}. Run train.py first.")
             model = joblib.load(path)
             self._register(key, model)
         return self._cache[key]

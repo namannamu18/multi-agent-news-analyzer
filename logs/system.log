@@ -6449,3 +6449,1352 @@ Gill, Kishan...
 [2026-06-19 00:36:13] [News Q&A Agent] [INFO] Q&A answer (confidence: 41.65%): visual effects, storytelling, and performances of ...
 [2026-06-19 00:36:26] [News Q&A Agent] [INFO] Low QA confidence (9.90%), switching to Gemini backup
 [2026-06-19 00:36:41] [News Q&A Agent] [INFO] Q&A answer (confidence: 42.37%): enthusiastically on social media...
+[2026-06-24 23:19:36] [Document Processing Agent] [INFO] Agent started: Document Processing Agent
+[2026-06-24 23:19:36] [Document Processing Agent] [INFO] PDF extracted successfully with PyPDF2
+[2026-06-24 23:19:36] [Document Processing Agent] [INFO] Agent completed successfully: Document Processing Agent
+[2026-06-24 23:19:36] [Document Processing Agent] [INFO] Processed document: 11645 characters
+[2026-06-24 23:19:36] [Article Segmentation Agent] [INFO] Agent started: Article Segmentation Agent
+[2026-06-24 23:19:36] [Article Segmentation Agent] [INFO] Attempting Gemini article segmentation
+[2026-06-24 23:20:29] [Article Segmentation Agent] [INFO] Gemini detected 20 article(s)
+[2026-06-24 23:20:29] [Article Segmentation Agent] [INFO] Agent completed successfully: Article Segmentation Agent
+[2026-06-24 23:20:29] [Article Segmentation Agent] [INFO] Segmented into 20 article(s)
+[2026-06-24 23:21:05] [Pipeline] [INFO] ============================================================
+[2026-06-24 23:21:05] [Pipeline] [INFO] STARTING NEWS ANALYSIS PIPELINE
+[2026-06-24 23:21:05] [Pipeline] [INFO] ============================================================
+[2026-06-24 23:21:05] [Pipeline] [INFO] [Stage 1] Document Processing...
+[2026-06-24 23:21:05] [Document Processing Agent] [INFO] Agent started: Document Processing Agent
+[2026-06-24 23:21:05] [Document Processing Agent] [INFO] Agent completed successfully: Document Processing Agent
+[2026-06-24 23:21:05] [Document Processing Agent] [INFO] Processed document: 1027 characters
+[2026-06-24 23:21:05] [Pipeline] [INFO] [Stage 2] Article Segmentation...
+[2026-06-24 23:21:05] [Article Segmentation Agent] [INFO] Agent started: Article Segmentation Agent
+[2026-06-24 23:21:05] [Article Segmentation Agent] [INFO] Attempting Gemini article segmentation
+[2026-06-24 23:21:09] [Article Segmentation Agent] [INFO] Gemini detected 1 article(s)
+[2026-06-24 23:21:09] [Article Segmentation Agent] [INFO] Agent completed successfully: Article Segmentation Agent
+[2026-06-24 23:21:09] [Article Segmentation Agent] [INFO] Segmented into 1 article(s)
+[2026-06-24 23:21:09] [Pipeline] [INFO] [Stage 3] Analysis (monitored by Agent 7)...
+[2026-06-24 23:21:09] [Pipeline] [INFO]   → Running Category Classification...
+[2026-06-24 23:21:09] [Category Classification Agent] [INFO] Agent started: Category Classification Agent
+[2026-06-24 23:21:26] [ModelManager] [INFO] Model loaded and cached: tfidf_vectorizer
+[2026-06-24 23:21:27] [ModelManager] [INFO] Model loaded and cached: svm
+[2026-06-24 23:21:27] [Category Classification Agent] [INFO] Agent completed successfully: Category Classification Agent
+[2026-06-24 23:21:27] [Pipeline] [INFO]   → Running Sentiment Analysis...
+[2026-06-24 23:21:27] [Sentiment Analysis Agent] [INFO] Agent started: Sentiment Analysis Agent
+[2026-06-24 23:21:46] [ModelManager] [INFO] Loading sentiment model: cardiffnlp/twitter-roberta-base-sentiment-latest
+[2026-06-24 23:21:49] [ModelManager] [INFO] Model loaded and cached: distilbert_sentiment
+[2026-06-24 23:21:51] [Sentiment Analysis Agent] [INFO] Agent completed successfully: Sentiment Analysis Agent
+[2026-06-24 23:21:51] [Pipeline] [INFO]   → Running Keyword Extraction...
+[2026-06-24 23:21:51] [Keyword Extraction Agent] [INFO] Agent started: Keyword Extraction Agent
+[2026-06-24 23:21:51] [Keyword Extraction Agent] [INFO] Agent completed successfully: Keyword Extraction Agent
+[2026-06-24 23:21:51] [Keyword Extraction Agent] [INFO] Extracted 10 keywords with TF-IDF
+[2026-06-24 23:21:51] [Pipeline] [INFO]   → Running Summarization...
+[2026-06-24 23:21:51] [Summarization Agent] [INFO] Agent started: Summarization Agent
+[2026-06-24 23:21:53] [Summarization Agent] [ERROR] TextRank failed: TextRank summary too similar to original article.. Attempting BART recovery.
+[2026-06-24 23:21:53] [ModelManager] [INFO] Loading BART summarizer: facebook/bart-large-cnn
+[2026-06-24 23:22:01] [ModelManager] [INFO] Model loaded and cached: bart_summarizer
+[2026-06-24 23:22:15] [Summarization Agent] [INFO] Agent recovered with backup: Summarization Agent
+[2026-06-24 23:22:15] [Pipeline] [INFO] [Stage 4] Computing System Health...
+[2026-06-24 23:22:15] [Monitor Agent] [INFO] Agent started: Monitor Agent
+[2026-06-24 23:22:15] [Monitor Agent] [INFO] Agent completed successfully: Monitor Agent
+[2026-06-24 23:22:15] [Monitor Agent] [INFO] System Health Score: 85%
+[2026-06-24 23:22:15] [Pipeline] [INFO] [Stage 5] Generating Report...
+[2026-06-24 23:22:15] [Report Generator Agent] [INFO] Agent started: Report Generator Agent
+[2026-06-24 23:22:15] [PDFGenerator] [INFO] PDF report generated: C:\Users\nnama\OneDrive\Attachments\Desktop\mtech_2sem\NLP\newsproject\reports\news_report_20260624_232215.pdf
+[2026-06-24 23:22:15] [Report Generator Agent] [INFO] Agent completed successfully: Report Generator Agent
+[2026-06-24 23:22:15] [Report Generator Agent] [INFO] Report generated: JSON + PDF (C:\Users\nnama\OneDrive\Attachments\Desktop\mtech_2sem\NLP\newsproject\reports\news_report_20260624_232215.pdf)
+[2026-06-24 23:22:15] [Pipeline] [INFO] [Stage 6] Initializing Q&A Agent...
+[2026-06-24 23:22:15] [ModelManager] [INFO] Model unloaded: svm
+[2026-06-24 23:22:15] [ModelManager] [INFO] Model unloaded: tfidf_vectorizer
+[2026-06-24 23:22:16] [ModelManager] [INFO] Model unloaded: distilbert_sentiment
+[2026-06-24 23:22:16] [ModelManager] [INFO] Model unloaded: bart_summarizer
+[2026-06-24 23:22:17] [ModelManager] [INFO] Analysis models unloaded for Q&A mode.
+[2026-06-24 23:22:17] [News Q&A Agent] [INFO] Agent started: News Q&A Agent
+[2026-06-24 23:22:17] [ModelManager] [INFO] Loading Sentence Transformer: all-MiniLM-L6-v2
+[2026-06-24 23:22:21] [ModelManager] [INFO] Model loaded and cached: sentence_transformer
+[2026-06-24 23:22:22] [News Q&A Agent] [INFO] Agent completed successfully: News Q&A Agent
+[2026-06-24 23:22:22] [News Q&A Agent] [INFO] Q&A Agent initialized and ready
+[2026-06-24 23:22:22] [Pipeline] [INFO] ============================================================
+[2026-06-24 23:22:22] [Pipeline] [INFO] PIPELINE COMPLETE
+[2026-06-24 23:22:22] [Pipeline] [INFO] System Health: 85%
+[2026-06-24 23:22:22] [Pipeline] [INFO] ============================================================
+[2026-06-24 23:23:15] [ModelManager] [INFO] Loading QA model: deepset/roberta-base-squad2
+[2026-06-24 23:23:17] [ModelManager] [INFO] Model loaded and cached: qa_pipeline
+[2026-06-24 23:23:19] [News Q&A Agent] [INFO] Q&A answer (confidence: 70.11%): Telegram...
+[2026-06-24 23:24:28] [Document Processing Agent] [INFO] Agent started: Document Processing Agent
+[2026-06-24 23:24:28] [Document Processing Agent] [INFO] Agent completed successfully: Document Processing Agent
+[2026-06-24 23:24:28] [Document Processing Agent] [INFO] Processed document: 733 characters
+[2026-06-24 23:24:28] [Article Segmentation Agent] [INFO] Agent started: Article Segmentation Agent
+[2026-06-24 23:24:28] [Article Segmentation Agent] [INFO] Attempting Gemini article segmentation
+[2026-06-24 23:24:37] [Article Segmentation Agent] [INFO] Gemini detected 2 article(s)
+[2026-06-24 23:24:37] [Article Segmentation Agent] [INFO] Agent completed successfully: Article Segmentation Agent
+[2026-06-24 23:24:37] [Article Segmentation Agent] [INFO] Segmented into 2 article(s)
+[2026-06-24 23:24:56] [Pipeline] [INFO] ============================================================
+[2026-06-24 23:24:56] [Pipeline] [INFO] STARTING NEWS ANALYSIS PIPELINE
+[2026-06-24 23:24:56] [Pipeline] [INFO] ============================================================
+[2026-06-24 23:24:56] [Pipeline] [INFO] [Stage 1] Document Processing...
+[2026-06-24 23:24:56] [Document Processing Agent] [INFO] Agent started: Document Processing Agent
+[2026-06-24 23:24:56] [Document Processing Agent] [INFO] Agent completed successfully: Document Processing Agent
+[2026-06-24 23:24:56] [Document Processing Agent] [INFO] Processed document: 92 characters
+[2026-06-24 23:24:56] [Pipeline] [INFO] [Stage 2] Article Segmentation...
+[2026-06-24 23:24:56] [Article Segmentation Agent] [INFO] Agent started: Article Segmentation Agent
+[2026-06-24 23:24:56] [Article Segmentation Agent] [INFO] Attempting Gemini article segmentation
+[2026-06-24 23:24:59] [Article Segmentation Agent] [WARNING] Gemini segmentation failed: 503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.', 'status': 'UNAVAILABLE'}}
+[2026-06-24 23:24:59] [Article Segmentation Agent] [INFO] Switching to heuristic segmenter
+[2026-06-24 23:24:59] [Article Segmentation Agent] [INFO] Agent completed successfully: Article Segmentation Agent
+[2026-06-24 23:24:59] [Article Segmentation Agent] [INFO] Segmented into 1 article(s)
+[2026-06-24 23:24:59] [Pipeline] [INFO] [Stage 3] Analysis (monitored by Agent 7)...
+[2026-06-24 23:24:59] [Pipeline] [INFO]   → Running Category Classification...
+[2026-06-24 23:24:59] [Category Classification Agent] [INFO] Agent started: Category Classification Agent
+[2026-06-24 23:25:00] [ModelManager] [INFO] Model loaded and cached: tfidf_vectorizer
+[2026-06-24 23:25:00] [ModelManager] [INFO] Model loaded and cached: svm
+[2026-06-24 23:25:00] [Category Classification Agent] [INFO] Agent completed successfully: Category Classification Agent
+[2026-06-24 23:25:00] [Pipeline] [INFO]   → Running Sentiment Analysis...
+[2026-06-24 23:25:00] [Sentiment Analysis Agent] [INFO] Agent started: Sentiment Analysis Agent
+[2026-06-24 23:25:00] [ModelManager] [INFO] Loading sentiment model: cardiffnlp/twitter-roberta-base-sentiment-latest
+[2026-06-24 23:25:02] [ModelManager] [INFO] Model loaded and cached: distilbert_sentiment
+[2026-06-24 23:25:02] [Sentiment Analysis Agent] [WARNING] DistilBERT confidence 63.1% below threshold 70%, but KEEPING result (DistilBERT at low confidence > VADER on news)
+[2026-06-24 23:25:02] [Sentiment Analysis Agent] [INFO] Agent completed successfully: Sentiment Analysis Agent
+[2026-06-24 23:25:02] [Pipeline] [INFO]   → Running Keyword Extraction...
+[2026-06-24 23:25:02] [Keyword Extraction Agent] [INFO] Agent started: Keyword Extraction Agent
+[2026-06-24 23:25:02] [Keyword Extraction Agent] [INFO] Agent completed successfully: Keyword Extraction Agent
+[2026-06-24 23:25:02] [Keyword Extraction Agent] [INFO] Extracted 10 keywords with TF-IDF
+[2026-06-24 23:25:02] [Pipeline] [INFO]   → Running Summarization...
+[2026-06-24 23:25:02] [Summarization Agent] [INFO] Agent started: Summarization Agent
+[2026-06-24 23:25:02] [Summarization Agent] [WARNING] Poor TextRank summary detected (15/15 words). Switching to BART.
+[2026-06-24 23:25:02] [ModelManager] [INFO] Loading BART summarizer: facebook/bart-large-cnn
+[2026-06-24 23:25:07] [ModelManager] [INFO] Model loaded and cached: bart_summarizer
+[2026-06-24 23:25:17] [Summarization Agent] [INFO] Agent completed successfully: Summarization Agent
+[2026-06-24 23:25:17] [Pipeline] [INFO] [Stage 4] Computing System Health...
+[2026-06-24 23:25:17] [Monitor Agent] [INFO] Agent started: Monitor Agent
+[2026-06-24 23:25:17] [Monitor Agent] [INFO] Agent completed successfully: Monitor Agent
+[2026-06-24 23:25:17] [Monitor Agent] [INFO] System Health Score: 85%
+[2026-06-24 23:25:17] [Pipeline] [INFO] [Stage 5] Generating Report...
+[2026-06-24 23:25:17] [Report Generator Agent] [INFO] Agent started: Report Generator Agent
+[2026-06-24 23:25:17] [PDFGenerator] [INFO] PDF report generated: C:\Users\nnama\OneDrive\Attachments\Desktop\mtech_2sem\NLP\newsproject\reports\news_report_20260624_232517.pdf
+[2026-06-24 23:25:17] [Report Generator Agent] [INFO] Agent completed successfully: Report Generator Agent
+[2026-06-24 23:25:17] [Report Generator Agent] [INFO] Report generated: JSON + PDF (C:\Users\nnama\OneDrive\Attachments\Desktop\mtech_2sem\NLP\newsproject\reports\news_report_20260624_232517.pdf)
+[2026-06-24 23:25:17] [Pipeline] [INFO] [Stage 6] Initializing Q&A Agent...
+[2026-06-24 23:25:17] [ModelManager] [INFO] Model unloaded: svm
+[2026-06-24 23:25:17] [ModelManager] [INFO] Model unloaded: tfidf_vectorizer
+[2026-06-24 23:25:18] [ModelManager] [INFO] Model unloaded: distilbert_sentiment
+[2026-06-24 23:25:18] [ModelManager] [INFO] Model unloaded: bart_summarizer
+[2026-06-24 23:25:19] [ModelManager] [INFO] Analysis models unloaded for Q&A mode.
+[2026-06-24 23:25:19] [News Q&A Agent] [INFO] Agent started: News Q&A Agent
+[2026-06-24 23:25:19] [News Q&A Agent] [INFO] Agent completed successfully: News Q&A Agent
+[2026-06-24 23:25:19] [News Q&A Agent] [INFO] Q&A Agent initialized and ready
+[2026-06-24 23:25:19] [Pipeline] [INFO] ============================================================
+[2026-06-24 23:25:19] [Pipeline] [INFO] PIPELINE COMPLETE
+[2026-06-24 23:25:19] [Pipeline] [INFO] System Health: 85%
+[2026-06-24 23:25:19] [Pipeline] [INFO] ============================================================
+[2026-06-24 23:25:59] [Pipeline] [INFO] ============================================================
+[2026-06-24 23:25:59] [Pipeline] [INFO] STARTING NEWS ANALYSIS PIPELINE
+[2026-06-24 23:25:59] [Pipeline] [INFO] ============================================================
+[2026-06-24 23:25:59] [Pipeline] [INFO] [Stage 1] Document Processing...
+[2026-06-24 23:25:59] [Document Processing Agent] [INFO] Agent started: Document Processing Agent
+[2026-06-24 23:25:59] [Document Processing Agent] [INFO] Agent completed successfully: Document Processing Agent
+[2026-06-24 23:25:59] [Document Processing Agent] [INFO] Processed document: 92 characters
+[2026-06-24 23:25:59] [Pipeline] [INFO] [Stage 2] Article Segmentation...
+[2026-06-24 23:25:59] [Article Segmentation Agent] [INFO] Agent started: Article Segmentation Agent
+[2026-06-24 23:25:59] [Article Segmentation Agent] [INFO] Attempting Gemini article segmentation
+[2026-06-24 23:26:02] [Article Segmentation Agent] [WARNING] Gemini segmentation failed: 503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.', 'status': 'UNAVAILABLE'}}
+[2026-06-24 23:26:02] [Article Segmentation Agent] [INFO] Switching to heuristic segmenter
+[2026-06-24 23:26:02] [Article Segmentation Agent] [INFO] Agent completed successfully: Article Segmentation Agent
+[2026-06-24 23:26:02] [Article Segmentation Agent] [INFO] Segmented into 1 article(s)
+[2026-06-24 23:26:02] [Pipeline] [INFO] [Stage 3] Analysis (monitored by Agent 7)...
+[2026-06-24 23:26:02] [Pipeline] [INFO]   → Running Category Classification...
+[2026-06-24 23:26:02] [Category Classification Agent] [INFO] Agent started: Category Classification Agent
+[2026-06-24 23:26:02] [ModelManager] [INFO] Model loaded and cached: tfidf_vectorizer
+[2026-06-24 23:26:02] [ModelManager] [INFO] Model loaded and cached: svm
+[2026-06-24 23:26:02] [Category Classification Agent] [INFO] Agent completed successfully: Category Classification Agent
+[2026-06-24 23:26:02] [Pipeline] [INFO]   → Running Sentiment Analysis...
+[2026-06-24 23:26:02] [Sentiment Analysis Agent] [INFO] Agent started: Sentiment Analysis Agent
+[2026-06-24 23:26:02] [ModelManager] [INFO] Loading sentiment model: cardiffnlp/twitter-roberta-base-sentiment-latest
+[2026-06-24 23:26:05] [ModelManager] [INFO] Model loaded and cached: distilbert_sentiment
+[2026-06-24 23:26:05] [Sentiment Analysis Agent] [WARNING] DistilBERT confidence 63.1% below threshold 70%, but KEEPING result (DistilBERT at low confidence > VADER on news)
+[2026-06-24 23:26:05] [Sentiment Analysis Agent] [INFO] Agent completed successfully: Sentiment Analysis Agent
+[2026-06-24 23:26:05] [Pipeline] [INFO]   → Running Keyword Extraction...
+[2026-06-24 23:26:05] [Keyword Extraction Agent] [INFO] Agent started: Keyword Extraction Agent
+[2026-06-24 23:26:05] [Keyword Extraction Agent] [INFO] Agent completed successfully: Keyword Extraction Agent
+[2026-06-24 23:26:05] [Keyword Extraction Agent] [INFO] Extracted 10 keywords with TF-IDF
+[2026-06-24 23:26:05] [Pipeline] [INFO]   → Running Summarization...
+[2026-06-24 23:26:05] [Summarization Agent] [INFO] Agent started: Summarization Agent
+[2026-06-24 23:26:05] [Summarization Agent] [WARNING] Poor TextRank summary detected (15/15 words). Switching to BART.
+[2026-06-24 23:26:05] [ModelManager] [INFO] Loading BART summarizer: facebook/bart-large-cnn
+[2026-06-24 23:26:10] [ModelManager] [INFO] Model loaded and cached: bart_summarizer
+[2026-06-24 23:26:20] [Summarization Agent] [INFO] Agent completed successfully: Summarization Agent
+[2026-06-24 23:26:20] [Pipeline] [INFO] [Stage 4] Computing System Health...
+[2026-06-24 23:26:20] [Monitor Agent] [INFO] Agent started: Monitor Agent
+[2026-06-24 23:26:20] [Monitor Agent] [INFO] Agent completed successfully: Monitor Agent
+[2026-06-24 23:26:20] [Monitor Agent] [INFO] System Health Score: 85%
+[2026-06-24 23:26:20] [Pipeline] [INFO] [Stage 5] Generating Report...
+[2026-06-24 23:26:20] [Report Generator Agent] [INFO] Agent started: Report Generator Agent
+[2026-06-24 23:26:20] [PDFGenerator] [INFO] PDF report generated: C:\Users\nnama\OneDrive\Attachments\Desktop\mtech_2sem\NLP\newsproject\reports\news_report_20260624_232620.pdf
+[2026-06-24 23:26:20] [Report Generator Agent] [INFO] Agent completed successfully: Report Generator Agent
+[2026-06-24 23:26:20] [Report Generator Agent] [INFO] Report generated: JSON + PDF (C:\Users\nnama\OneDrive\Attachments\Desktop\mtech_2sem\NLP\newsproject\reports\news_report_20260624_232620.pdf)
+[2026-06-24 23:26:20] [Pipeline] [INFO] [Stage 6] Initializing Q&A Agent...
+[2026-06-24 23:26:21] [ModelManager] [INFO] Model unloaded: svm
+[2026-06-24 23:26:21] [ModelManager] [INFO] Model unloaded: tfidf_vectorizer
+[2026-06-24 23:26:22] [ModelManager] [INFO] Model unloaded: distilbert_sentiment
+[2026-06-24 23:26:22] [ModelManager] [INFO] Model unloaded: bart_summarizer
+[2026-06-24 23:26:22] [ModelManager] [INFO] Analysis models unloaded for Q&A mode.
+[2026-06-24 23:26:22] [News Q&A Agent] [INFO] Agent started: News Q&A Agent
+[2026-06-24 23:26:22] [News Q&A Agent] [INFO] Agent completed successfully: News Q&A Agent
+[2026-06-24 23:26:22] [News Q&A Agent] [INFO] Q&A Agent initialized and ready
+[2026-06-24 23:26:22] [Pipeline] [INFO] ============================================================
+[2026-06-24 23:26:22] [Pipeline] [INFO] PIPELINE COMPLETE
+[2026-06-24 23:26:22] [Pipeline] [INFO] System Health: 85%
+[2026-06-24 23:26:22] [Pipeline] [INFO] ============================================================
+[2026-06-24 23:26:48] [Pipeline] [INFO] ============================================================
+[2026-06-24 23:26:48] [Pipeline] [INFO] STARTING NEWS ANALYSIS PIPELINE
+[2026-06-24 23:26:48] [Pipeline] [INFO] ============================================================
+[2026-06-24 23:26:48] [Pipeline] [INFO] [Stage 1] Document Processing...
+[2026-06-24 23:26:48] [Document Processing Agent] [INFO] Agent started: Document Processing Agent
+[2026-06-24 23:26:48] [Document Processing Agent] [INFO] Agent completed successfully: Document Processing Agent
+[2026-06-24 23:26:48] [Document Processing Agent] [INFO] Processed document: 640 characters
+[2026-06-24 23:26:48] [Pipeline] [INFO] [Stage 2] Article Segmentation...
+[2026-06-24 23:26:48] [Article Segmentation Agent] [INFO] Agent started: Article Segmentation Agent
+[2026-06-24 23:26:48] [Article Segmentation Agent] [INFO] Attempting Gemini article segmentation
+[2026-06-24 23:26:51] [Article Segmentation Agent] [INFO] Gemini detected 1 article(s)
+[2026-06-24 23:26:51] [Article Segmentation Agent] [INFO] Agent completed successfully: Article Segmentation Agent
+[2026-06-24 23:26:51] [Article Segmentation Agent] [INFO] Segmented into 1 article(s)
+[2026-06-24 23:26:51] [Pipeline] [INFO] [Stage 3] Analysis (monitored by Agent 7)...
+[2026-06-24 23:26:51] [Pipeline] [INFO]   → Running Category Classification...
+[2026-06-24 23:26:51] [Category Classification Agent] [INFO] Agent started: Category Classification Agent
+[2026-06-24 23:26:51] [ModelManager] [INFO] Model loaded and cached: tfidf_vectorizer
+[2026-06-24 23:26:51] [ModelManager] [INFO] Model loaded and cached: svm
+[2026-06-24 23:26:51] [Category Classification Agent] [INFO] Agent completed successfully: Category Classification Agent
+[2026-06-24 23:26:51] [Pipeline] [INFO]   → Running Sentiment Analysis...
+[2026-06-24 23:26:51] [Sentiment Analysis Agent] [INFO] Agent started: Sentiment Analysis Agent
+[2026-06-24 23:26:51] [ModelManager] [INFO] Loading sentiment model: cardiffnlp/twitter-roberta-base-sentiment-latest
+[2026-06-24 23:26:53] [ModelManager] [INFO] Model loaded and cached: distilbert_sentiment
+[2026-06-24 23:26:54] [Sentiment Analysis Agent] [INFO] Agent completed successfully: Sentiment Analysis Agent
+[2026-06-24 23:26:54] [Pipeline] [INFO]   → Running Keyword Extraction...
+[2026-06-24 23:26:54] [Keyword Extraction Agent] [INFO] Agent started: Keyword Extraction Agent
+[2026-06-24 23:26:54] [Keyword Extraction Agent] [INFO] Agent completed successfully: Keyword Extraction Agent
+[2026-06-24 23:26:54] [Keyword Extraction Agent] [INFO] Extracted 10 keywords with TF-IDF
+[2026-06-24 23:26:54] [Pipeline] [INFO]   → Running Summarization...
+[2026-06-24 23:26:54] [Summarization Agent] [INFO] Agent started: Summarization Agent
+[2026-06-24 23:26:54] [Summarization Agent] [ERROR] TextRank failed: TextRank summary too similar to original article.. Attempting BART recovery.
+[2026-06-24 23:26:54] [ModelManager] [INFO] Loading BART summarizer: facebook/bart-large-cnn
+[2026-06-24 23:26:58] [ModelManager] [INFO] Model loaded and cached: bart_summarizer
+[2026-06-24 23:27:09] [Summarization Agent] [INFO] Agent recovered with backup: Summarization Agent
+[2026-06-24 23:27:09] [Pipeline] [INFO] [Stage 4] Computing System Health...
+[2026-06-24 23:27:09] [Monitor Agent] [INFO] Agent started: Monitor Agent
+[2026-06-24 23:27:09] [Monitor Agent] [INFO] Agent completed successfully: Monitor Agent
+[2026-06-24 23:27:09] [Monitor Agent] [INFO] System Health Score: 80%
+[2026-06-24 23:27:09] [Pipeline] [INFO] [Stage 5] Generating Report...
+[2026-06-24 23:27:09] [Report Generator Agent] [INFO] Agent started: Report Generator Agent
+[2026-06-24 23:27:09] [PDFGenerator] [INFO] PDF report generated: C:\Users\nnama\OneDrive\Attachments\Desktop\mtech_2sem\NLP\newsproject\reports\news_report_20260624_232709.pdf
+[2026-06-24 23:27:09] [Report Generator Agent] [INFO] Agent completed successfully: Report Generator Agent
+[2026-06-24 23:27:09] [Report Generator Agent] [INFO] Report generated: JSON + PDF (C:\Users\nnama\OneDrive\Attachments\Desktop\mtech_2sem\NLP\newsproject\reports\news_report_20260624_232709.pdf)
+[2026-06-24 23:27:09] [Pipeline] [INFO] [Stage 6] Initializing Q&A Agent...
+[2026-06-24 23:27:09] [ModelManager] [INFO] Model unloaded: svm
+[2026-06-24 23:27:10] [ModelManager] [INFO] Model unloaded: tfidf_vectorizer
+[2026-06-24 23:27:10] [ModelManager] [INFO] Model unloaded: distilbert_sentiment
+[2026-06-24 23:27:10] [ModelManager] [INFO] Model unloaded: bart_summarizer
+[2026-06-24 23:27:11] [ModelManager] [INFO] Analysis models unloaded for Q&A mode.
+[2026-06-24 23:27:11] [News Q&A Agent] [INFO] Agent started: News Q&A Agent
+[2026-06-24 23:27:11] [News Q&A Agent] [INFO] Agent completed successfully: News Q&A Agent
+[2026-06-24 23:27:11] [News Q&A Agent] [INFO] Q&A Agent initialized and ready
+[2026-06-24 23:27:11] [Pipeline] [INFO] ============================================================
+[2026-06-24 23:27:11] [Pipeline] [INFO] PIPELINE COMPLETE
+[2026-06-24 23:27:11] [Pipeline] [INFO] System Health: 80%
+[2026-06-24 23:27:11] [Pipeline] [INFO] ============================================================
+[2026-06-24 23:27:53] [News Q&A Agent] [INFO] Low QA confidence (8.64%), switching to Gemini backup
+[2026-06-25 00:00:20] [Pipeline] [INFO] ============================================================
+[2026-06-25 00:00:20] [Pipeline] [INFO] STARTING NEWS ANALYSIS PIPELINE
+[2026-06-25 00:00:20] [Pipeline] [INFO] ============================================================
+[2026-06-25 00:00:20] [Pipeline] [INFO] [Stage 1] Document Processing...
+[2026-06-25 00:00:20] [Document Processing Agent] [INFO] Agent started: Document Processing Agent
+[2026-06-25 00:00:20] [Document Processing Agent] [INFO] Agent completed successfully: Document Processing Agent
+[2026-06-25 00:00:20] [Document Processing Agent] [INFO] Processed document: 859 characters
+[2026-06-25 00:00:20] [Pipeline] [INFO] [Stage 2] Article Segmentation...
+[2026-06-25 00:00:20] [Article Segmentation Agent] [INFO] Agent started: Article Segmentation Agent
+[2026-06-25 00:00:20] [Article Segmentation Agent] [INFO] Attempting Gemini article segmentation
+[2026-06-25 00:00:23] [Article Segmentation Agent] [INFO] Gemini detected 1 article(s)
+[2026-06-25 00:00:23] [Article Segmentation Agent] [INFO] Agent completed successfully: Article Segmentation Agent
+[2026-06-25 00:00:23] [Article Segmentation Agent] [INFO] Segmented into 1 article(s)
+[2026-06-25 00:00:23] [Pipeline] [INFO] [Stage 3] Analysis (monitored by Agent 7)...
+[2026-06-25 00:00:23] [Pipeline] [INFO]   → Running Category Classification...
+[2026-06-25 00:00:23] [Category Classification Agent] [INFO] Agent started: Category Classification Agent
+[2026-06-25 00:00:23] [ModelManager] [INFO] Model loaded and cached: tfidf_vectorizer
+[2026-06-25 00:00:23] [ModelManager] [INFO] Model loaded and cached: svm
+[2026-06-25 00:00:23] [Category Classification Agent] [INFO] Agent completed successfully: Category Classification Agent
+[2026-06-25 00:00:23] [Pipeline] [INFO]   → Running Sentiment Analysis...
+[2026-06-25 00:00:23] [Sentiment Analysis Agent] [INFO] Agent started: Sentiment Analysis Agent
+[2026-06-25 00:00:23] [ModelManager] [INFO] Loading sentiment model: cardiffnlp/twitter-roberta-base-sentiment-latest
+[2026-06-25 00:00:25] [ModelManager] [INFO] Model loaded and cached: distilbert_sentiment
+[2026-06-25 00:00:26] [Sentiment Analysis Agent] [INFO] Agent completed successfully: Sentiment Analysis Agent
+[2026-06-25 00:00:26] [Pipeline] [INFO]   → Running Keyword Extraction...
+[2026-06-25 00:00:26] [Keyword Extraction Agent] [INFO] Agent started: Keyword Extraction Agent
+[2026-06-25 00:00:26] [Keyword Extraction Agent] [INFO] Agent completed successfully: Keyword Extraction Agent
+[2026-06-25 00:00:26] [Keyword Extraction Agent] [INFO] Extracted 10 keywords with TF-IDF
+[2026-06-25 00:00:26] [Pipeline] [INFO]   → Running Summarization...
+[2026-06-25 00:00:26] [Summarization Agent] [INFO] Agent started: Summarization Agent
+[2026-06-25 00:00:26] [ModelManager] [INFO] Loading BART summarizer: facebook/bart-large-cnn
+[2026-06-25 00:00:32] [ModelManager] [INFO] Model loaded and cached: bart_summarizer
+[2026-06-25 00:00:42] [Summarization Agent] [INFO] Agent completed successfully: Summarization Agent
+[2026-06-25 00:00:42] [Summarization Agent] [INFO] TextRank summary accepted: 35 words (article: 118 words)
+[2026-06-25 00:00:42] [Pipeline] [INFO] [Stage 4] Computing System Health...
+[2026-06-25 00:00:42] [Monitor Agent] [INFO] Agent started: Monitor Agent
+[2026-06-25 00:00:42] [Monitor Agent] [INFO] Agent completed successfully: Monitor Agent
+[2026-06-25 00:00:42] [Monitor Agent] [INFO] System Health Score: 95%
+[2026-06-25 00:00:42] [Pipeline] [INFO] [Stage 5] Generating Report...
+[2026-06-25 00:00:42] [Report Generator Agent] [INFO] Agent started: Report Generator Agent
+[2026-06-25 00:00:42] [PDFGenerator] [INFO] PDF report generated: C:\Users\nnama\OneDrive\Attachments\Desktop\mtech_2sem\NLP\newsproject\reports\news_report_20260625_000042.pdf
+[2026-06-25 00:00:42] [Report Generator Agent] [INFO] Agent completed successfully: Report Generator Agent
+[2026-06-25 00:00:42] [Report Generator Agent] [INFO] Report generated: JSON + PDF (C:\Users\nnama\OneDrive\Attachments\Desktop\mtech_2sem\NLP\newsproject\reports\news_report_20260625_000042.pdf)
+[2026-06-25 00:00:42] [Pipeline] [INFO] [Stage 6] Initializing Q&A Agent...
+[2026-06-25 00:00:42] [ModelManager] [INFO] Model unloaded: svm
+[2026-06-25 00:00:43] [ModelManager] [INFO] Model unloaded: tfidf_vectorizer
+[2026-06-25 00:00:43] [ModelManager] [INFO] Model unloaded: distilbert_sentiment
+[2026-06-25 00:00:44] [ModelManager] [INFO] Model unloaded: bart_summarizer
+[2026-06-25 00:00:44] [ModelManager] [INFO] Analysis models unloaded for Q&A mode.
+[2026-06-25 00:00:44] [News Q&A Agent] [INFO] Agent started: News Q&A Agent
+[2026-06-25 00:00:44] [ModelManager] [INFO] Loading Sentence Transformer: all-MiniLM-L6-v2
+[2026-06-25 00:00:47] [ModelManager] [INFO] Model loaded and cached: sentence_transformer
+[2026-06-25 00:00:47] [News Q&A Agent] [INFO] Agent completed successfully: News Q&A Agent
+[2026-06-25 00:00:47] [News Q&A Agent] [INFO] Q&A Agent initialized and ready
+[2026-06-25 00:00:47] [Pipeline] [INFO] ============================================================
+[2026-06-25 00:00:47] [Pipeline] [INFO] PIPELINE COMPLETE
+[2026-06-25 00:00:47] [Pipeline] [INFO] System Health: 95%
+[2026-06-25 00:00:47] [Pipeline] [INFO] ============================================================
+[2026-06-25 00:01:28] [Pipeline] [INFO] ============================================================
+[2026-06-25 00:01:28] [Pipeline] [INFO] STARTING NEWS ANALYSIS PIPELINE
+[2026-06-25 00:01:28] [Pipeline] [INFO] ============================================================
+[2026-06-25 00:01:28] [Pipeline] [INFO] [Stage 1] Document Processing...
+[2026-06-25 00:01:28] [Document Processing Agent] [INFO] Agent started: Document Processing Agent
+[2026-06-25 00:01:28] [Document Processing Agent] [INFO] Agent completed successfully: Document Processing Agent
+[2026-06-25 00:01:28] [Document Processing Agent] [INFO] Processed document: 791 characters
+[2026-06-25 00:01:28] [Pipeline] [INFO] [Stage 2] Article Segmentation...
+[2026-06-25 00:01:28] [Article Segmentation Agent] [INFO] Agent started: Article Segmentation Agent
+[2026-06-25 00:01:28] [Article Segmentation Agent] [INFO] Attempting Gemini article segmentation
+[2026-06-25 00:01:31] [Article Segmentation Agent] [INFO] Gemini detected 1 article(s)
+[2026-06-25 00:01:31] [Article Segmentation Agent] [INFO] Agent completed successfully: Article Segmentation Agent
+[2026-06-25 00:01:31] [Article Segmentation Agent] [INFO] Segmented into 1 article(s)
+[2026-06-25 00:01:31] [Pipeline] [INFO] [Stage 3] Analysis (monitored by Agent 7)...
+[2026-06-25 00:01:31] [Pipeline] [INFO]   → Running Category Classification...
+[2026-06-25 00:01:31] [Category Classification Agent] [INFO] Agent started: Category Classification Agent
+[2026-06-25 00:01:31] [ModelManager] [INFO] Model loaded and cached: tfidf_vectorizer
+[2026-06-25 00:01:31] [ModelManager] [INFO] Model loaded and cached: svm
+[2026-06-25 00:01:31] [Category Classification Agent] [INFO] Agent completed successfully: Category Classification Agent
+[2026-06-25 00:01:31] [Pipeline] [INFO]   → Running Sentiment Analysis...
+[2026-06-25 00:01:31] [Sentiment Analysis Agent] [INFO] Agent started: Sentiment Analysis Agent
+[2026-06-25 00:01:31] [ModelManager] [INFO] Loading sentiment model: cardiffnlp/twitter-roberta-base-sentiment-latest
+[2026-06-25 00:01:33] [ModelManager] [INFO] Model loaded and cached: distilbert_sentiment
+[2026-06-25 00:01:34] [Sentiment Analysis Agent] [INFO] Agent completed successfully: Sentiment Analysis Agent
+[2026-06-25 00:01:34] [Pipeline] [INFO]   → Running Keyword Extraction...
+[2026-06-25 00:01:34] [Keyword Extraction Agent] [INFO] Agent started: Keyword Extraction Agent
+[2026-06-25 00:01:34] [Keyword Extraction Agent] [INFO] Agent completed successfully: Keyword Extraction Agent
+[2026-06-25 00:01:34] [Keyword Extraction Agent] [INFO] Extracted 10 keywords with TF-IDF
+[2026-06-25 00:01:34] [Pipeline] [INFO]   → Running Summarization...
+[2026-06-25 00:01:34] [Summarization Agent] [INFO] Agent started: Summarization Agent
+[2026-06-25 00:01:34] [ModelManager] [INFO] Loading BART summarizer: facebook/bart-large-cnn
+[2026-06-25 00:01:37] [ModelManager] [INFO] Model loaded and cached: bart_summarizer
+[2026-06-25 00:01:47] [Summarization Agent] [INFO] Agent completed successfully: Summarization Agent
+[2026-06-25 00:01:47] [Summarization Agent] [INFO] TextRank summary accepted: 35 words (article: 107 words)
+[2026-06-25 00:01:47] [Pipeline] [INFO] [Stage 4] Computing System Health...
+[2026-06-25 00:01:47] [Monitor Agent] [INFO] Agent started: Monitor Agent
+[2026-06-25 00:01:47] [Monitor Agent] [INFO] Agent completed successfully: Monitor Agent
+[2026-06-25 00:01:47] [Monitor Agent] [INFO] System Health Score: 100%
+[2026-06-25 00:01:47] [Pipeline] [INFO] [Stage 5] Generating Report...
+[2026-06-25 00:01:47] [Report Generator Agent] [INFO] Agent started: Report Generator Agent
+[2026-06-25 00:01:47] [PDFGenerator] [INFO] PDF report generated: C:\Users\nnama\OneDrive\Attachments\Desktop\mtech_2sem\NLP\newsproject\reports\news_report_20260625_000147.pdf
+[2026-06-25 00:01:47] [Report Generator Agent] [INFO] Agent completed successfully: Report Generator Agent
+[2026-06-25 00:01:47] [Report Generator Agent] [INFO] Report generated: JSON + PDF (C:\Users\nnama\OneDrive\Attachments\Desktop\mtech_2sem\NLP\newsproject\reports\news_report_20260625_000147.pdf)
+[2026-06-25 00:01:47] [Pipeline] [INFO] [Stage 6] Initializing Q&A Agent...
+[2026-06-25 00:01:48] [ModelManager] [INFO] Model unloaded: svm
+[2026-06-25 00:01:48] [ModelManager] [INFO] Model unloaded: tfidf_vectorizer
+[2026-06-25 00:01:49] [ModelManager] [INFO] Model unloaded: distilbert_sentiment
+[2026-06-25 00:01:49] [ModelManager] [INFO] Model unloaded: bart_summarizer
+[2026-06-25 00:01:49] [ModelManager] [INFO] Analysis models unloaded for Q&A mode.
+[2026-06-25 00:01:49] [News Q&A Agent] [INFO] Agent started: News Q&A Agent
+[2026-06-25 00:01:49] [News Q&A Agent] [INFO] Agent completed successfully: News Q&A Agent
+[2026-06-25 00:01:49] [News Q&A Agent] [INFO] Q&A Agent initialized and ready
+[2026-06-25 00:01:49] [Pipeline] [INFO] ============================================================
+[2026-06-25 00:01:49] [Pipeline] [INFO] PIPELINE COMPLETE
+[2026-06-25 00:01:49] [Pipeline] [INFO] System Health: 100%
+[2026-06-25 00:01:49] [Pipeline] [INFO] ============================================================
+[2026-06-25 00:08:19] [Pipeline] [INFO] ============================================================
+[2026-06-25 00:08:19] [Pipeline] [INFO] STARTING NEWS ANALYSIS PIPELINE
+[2026-06-25 00:08:19] [Pipeline] [INFO] ============================================================
+[2026-06-25 00:08:19] [Pipeline] [INFO] [Stage 1] Document Processing...
+[2026-06-25 00:08:19] [Document Processing Agent] [INFO] Agent started: Document Processing Agent
+[2026-06-25 00:08:19] [Document Processing Agent] [INFO] Agent completed successfully: Document Processing Agent
+[2026-06-25 00:08:19] [Document Processing Agent] [INFO] Processed document: 822 characters
+[2026-06-25 00:08:19] [Pipeline] [INFO] [Stage 2] Article Segmentation...
+[2026-06-25 00:08:19] [Article Segmentation Agent] [INFO] Agent started: Article Segmentation Agent
+[2026-06-25 00:08:19] [Article Segmentation Agent] [INFO] Attempting Gemini article segmentation
+[2026-06-25 00:08:32] [Article Segmentation Agent] [INFO] Gemini detected 1 article(s)
+[2026-06-25 00:08:32] [Article Segmentation Agent] [INFO] Agent completed successfully: Article Segmentation Agent
+[2026-06-25 00:08:32] [Article Segmentation Agent] [INFO] Segmented into 1 article(s)
+[2026-06-25 00:08:32] [Pipeline] [INFO] [Stage 3] Analysis (monitored by Agent 7)...
+[2026-06-25 00:08:32] [Pipeline] [INFO]   → Running Category Classification...
+[2026-06-25 00:08:32] [Category Classification Agent] [INFO] Agent started: Category Classification Agent
+[2026-06-25 00:08:32] [ModelManager] [INFO] Model loaded and cached: tfidf_vectorizer
+[2026-06-25 00:08:32] [ModelManager] [INFO] Model loaded and cached: svm
+[2026-06-25 00:08:32] [Category Classification Agent] [INFO] Agent completed successfully: Category Classification Agent
+[2026-06-25 00:08:32] [Pipeline] [INFO]   → Running Sentiment Analysis...
+[2026-06-25 00:08:32] [Sentiment Analysis Agent] [INFO] Agent started: Sentiment Analysis Agent
+[2026-06-25 00:08:32] [ModelManager] [INFO] Loading sentiment model: cardiffnlp/twitter-roberta-base-sentiment-latest
+[2026-06-25 00:08:34] [ModelManager] [INFO] Model loaded and cached: distilbert_sentiment
+[2026-06-25 00:08:34] [Sentiment Analysis Agent] [WARNING] DistilBERT confidence 55.7% below threshold 70%, but KEEPING result (DistilBERT at low confidence > VADER on news)
+[2026-06-25 00:08:34] [Sentiment Analysis Agent] [INFO] Agent completed successfully: Sentiment Analysis Agent
+[2026-06-25 00:08:34] [Pipeline] [INFO]   → Running Keyword Extraction...
+[2026-06-25 00:08:34] [Keyword Extraction Agent] [INFO] Agent started: Keyword Extraction Agent
+[2026-06-25 00:08:34] [Keyword Extraction Agent] [INFO] Agent completed successfully: Keyword Extraction Agent
+[2026-06-25 00:08:34] [Keyword Extraction Agent] [INFO] Extracted 10 keywords with TF-IDF
+[2026-06-25 00:08:34] [Pipeline] [INFO]   → Running Summarization...
+[2026-06-25 00:08:34] [Summarization Agent] [INFO] Agent started: Summarization Agent
+[2026-06-25 00:08:34] [ModelManager] [INFO] Loading BART summarizer: facebook/bart-large-cnn
+[2026-06-25 00:08:39] [ModelManager] [INFO] Model loaded and cached: bart_summarizer
+[2026-06-25 00:08:49] [Summarization Agent] [INFO] Agent completed successfully: Summarization Agent
+[2026-06-25 00:08:49] [Summarization Agent] [INFO] TextRank summary accepted: 38 words (article: 102 words)
+[2026-06-25 00:08:49] [Pipeline] [INFO] [Stage 4] Computing System Health...
+[2026-06-25 00:08:49] [Monitor Agent] [INFO] Agent started: Monitor Agent
+[2026-06-25 00:08:49] [Monitor Agent] [INFO] Agent completed successfully: Monitor Agent
+[2026-06-25 00:08:49] [Monitor Agent] [INFO] System Health Score: 90%
+[2026-06-25 00:08:49] [Pipeline] [INFO] [Stage 5] Generating Report...
+[2026-06-25 00:08:49] [Report Generator Agent] [INFO] Agent started: Report Generator Agent
+[2026-06-25 00:08:49] [PDFGenerator] [INFO] PDF report generated: C:\Users\nnama\OneDrive\Attachments\Desktop\mtech_2sem\NLP\newsproject\reports\news_report_20260625_000849.pdf
+[2026-06-25 00:08:49] [Report Generator Agent] [INFO] Agent completed successfully: Report Generator Agent
+[2026-06-25 00:08:49] [Report Generator Agent] [INFO] Report generated: JSON + PDF (C:\Users\nnama\OneDrive\Attachments\Desktop\mtech_2sem\NLP\newsproject\reports\news_report_20260625_000849.pdf)
+[2026-06-25 00:08:49] [Pipeline] [INFO] [Stage 6] Initializing Q&A Agent...
+[2026-06-25 00:08:50] [ModelManager] [INFO] Model unloaded: svm
+[2026-06-25 00:08:50] [ModelManager] [INFO] Model unloaded: tfidf_vectorizer
+[2026-06-25 00:08:50] [ModelManager] [INFO] Model unloaded: distilbert_sentiment
+[2026-06-25 00:08:51] [ModelManager] [INFO] Model unloaded: bart_summarizer
+[2026-06-25 00:08:51] [ModelManager] [INFO] Analysis models unloaded for Q&A mode.
+[2026-06-25 00:08:51] [News Q&A Agent] [INFO] Agent started: News Q&A Agent
+[2026-06-25 00:08:51] [News Q&A Agent] [INFO] Agent completed successfully: News Q&A Agent
+[2026-06-25 00:08:51] [News Q&A Agent] [INFO] Q&A Agent initialized and ready
+[2026-06-25 00:08:51] [Pipeline] [INFO] ============================================================
+[2026-06-25 00:08:51] [Pipeline] [INFO] PIPELINE COMPLETE
+[2026-06-25 00:08:51] [Pipeline] [INFO] System Health: 90%
+[2026-06-25 00:08:51] [Pipeline] [INFO] ============================================================
+[2026-06-25 00:33:37] [Pipeline] [INFO] ============================================================
+[2026-06-25 00:33:37] [Pipeline] [INFO] STARTING NEWS ANALYSIS PIPELINE
+[2026-06-25 00:33:37] [Pipeline] [INFO] ============================================================
+[2026-06-25 00:33:37] [Pipeline] [INFO] [Stage 1] Document Processing...
+[2026-06-25 00:33:37] [Document Processing Agent] [INFO] Agent started: Document Processing Agent
+[2026-06-25 00:33:37] [Document Processing Agent] [INFO] Agent completed successfully: Document Processing Agent
+[2026-06-25 00:33:37] [Document Processing Agent] [INFO] Processed document: 859 characters
+[2026-06-25 00:33:37] [Pipeline] [INFO] [Stage 2] Article Segmentation...
+[2026-06-25 00:33:37] [Article Segmentation Agent] [INFO] Agent started: Article Segmentation Agent
+[2026-06-25 00:33:37] [Article Segmentation Agent] [INFO] Attempting Gemini article segmentation
+[2026-06-25 00:34:11] [Article Segmentation Agent] [WARNING] Gemini segmentation failed: 503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.', 'status': 'UNAVAILABLE'}}
+[2026-06-25 00:34:11] [Article Segmentation Agent] [INFO] Switching to heuristic segmenter
+[2026-06-25 00:34:11] [Article Segmentation Agent] [INFO] Agent completed successfully: Article Segmentation Agent
+[2026-06-25 00:34:11] [Article Segmentation Agent] [INFO] Segmented into 1 article(s)
+[2026-06-25 00:34:11] [Pipeline] [INFO] [Stage 3] Analysis (monitored by Agent 7)...
+[2026-06-25 00:34:11] [Pipeline] [INFO]   → Running Category Classification...
+[2026-06-25 00:34:11] [Category Classification Agent] [INFO] Agent started: Category Classification Agent
+[2026-06-25 00:34:15] [ModelManager] [INFO] Model loaded and cached: tfidf_vectorizer
+[2026-06-25 00:34:15] [ModelManager] [INFO] Model loaded and cached: svm
+[2026-06-25 00:34:15] [Category Classification Agent] [INFO] Agent completed successfully: Category Classification Agent
+[2026-06-25 00:34:15] [Pipeline] [INFO]   → Running Sentiment Analysis...
+[2026-06-25 00:34:15] [Sentiment Analysis Agent] [INFO] Agent started: Sentiment Analysis Agent
+[2026-06-25 00:34:28] [ModelManager] [INFO] Loading sentiment model: cardiffnlp/twitter-roberta-base-sentiment-latest
+[2026-06-25 00:34:30] [ModelManager] [INFO] Model loaded and cached: distilbert_sentiment
+[2026-06-25 00:34:31] [Sentiment Analysis Agent] [INFO] Agent completed successfully: Sentiment Analysis Agent
+[2026-06-25 00:34:31] [Pipeline] [INFO]   → Running Keyword Extraction...
+[2026-06-25 00:34:31] [Keyword Extraction Agent] [INFO] Agent started: Keyword Extraction Agent
+[2026-06-25 00:34:31] [Keyword Extraction Agent] [INFO] Agent completed successfully: Keyword Extraction Agent
+[2026-06-25 00:34:31] [Keyword Extraction Agent] [INFO] Extracted 10 keywords with TF-IDF
+[2026-06-25 00:34:31] [Pipeline] [INFO]   → Running Summarization...
+[2026-06-25 00:34:31] [Summarization Agent] [INFO] Agent started: Summarization Agent
+[2026-06-25 00:34:31] [ModelManager] [INFO] Loading BART summarizer: facebook/bart-large-cnn
+[2026-06-25 00:34:35] [ModelManager] [INFO] Model loaded and cached: bart_summarizer
+[2026-06-25 00:34:45] [Summarization Agent] [INFO] Agent completed successfully: Summarization Agent
+[2026-06-25 00:34:45] [Summarization Agent] [INFO] BART summary accepted: 35 words (article: 118 words)
+[2026-06-25 00:34:45] [Pipeline] [INFO] [Stage 4] Computing System Health...
+[2026-06-25 00:34:45] [Monitor Agent] [INFO] Agent started: Monitor Agent
+[2026-06-25 00:34:45] [Monitor Agent] [INFO] Agent completed successfully: Monitor Agent
+[2026-06-25 00:34:45] [Monitor Agent] [INFO] System Health Score: 95%
+[2026-06-25 00:34:45] [Pipeline] [INFO] [Stage 5] Generating Report...
+[2026-06-25 00:34:45] [Report Generator Agent] [INFO] Agent started: Report Generator Agent
+[2026-06-25 00:34:45] [PDFGenerator] [INFO] PDF report generated: C:\Users\nnama\OneDrive\Attachments\Desktop\mtech_2sem\NLP\newsproject\reports\news_report_20260625_003445.pdf
+[2026-06-25 00:34:45] [Report Generator Agent] [INFO] Agent completed successfully: Report Generator Agent
+[2026-06-25 00:34:45] [Report Generator Agent] [INFO] Report generated: JSON + PDF (C:\Users\nnama\OneDrive\Attachments\Desktop\mtech_2sem\NLP\newsproject\reports\news_report_20260625_003445.pdf)
+[2026-06-25 00:34:45] [Pipeline] [INFO] [Stage 6] Initializing Q&A Agent...
+[2026-06-25 00:34:45] [ModelManager] [INFO] Model unloaded: svm
+[2026-06-25 00:34:45] [ModelManager] [INFO] Model unloaded: tfidf_vectorizer
+[2026-06-25 00:34:46] [ModelManager] [INFO] Model unloaded: distilbert_sentiment
+[2026-06-25 00:34:46] [ModelManager] [INFO] Model unloaded: bart_summarizer
+[2026-06-25 00:34:47] [ModelManager] [INFO] Analysis models unloaded for Q&A mode.
+[2026-06-25 00:34:47] [News Q&A Agent] [INFO] Agent started: News Q&A Agent
+[2026-06-25 00:34:47] [ModelManager] [INFO] Loading Sentence Transformer: all-MiniLM-L6-v2
+[2026-06-25 00:34:51] [ModelManager] [INFO] Model loaded and cached: sentence_transformer
+[2026-06-25 00:34:51] [News Q&A Agent] [INFO] Agent completed successfully: News Q&A Agent
+[2026-06-25 00:34:51] [News Q&A Agent] [INFO] Q&A Agent initialized and ready
+[2026-06-25 00:34:51] [Pipeline] [INFO] ============================================================
+[2026-06-25 00:34:51] [Pipeline] [INFO] PIPELINE COMPLETE
+[2026-06-25 00:34:51] [Pipeline] [INFO] System Health: 95%
+[2026-06-25 00:34:51] [Pipeline] [INFO] ============================================================
+[2026-06-25 01:41:54] [ModelTraining] [INFO] ============================================================
+[2026-06-25 01:41:54] [ModelTraining] [INFO] MULTI-AGENT NEWS ANALYZER — MODEL TRAINING
+[2026-06-25 01:41:54] [ModelTraining] [INFO] ============================================================
+[2026-06-25 01:41:54] [ModelTraining] [INFO] 
+[Step 1] Loading BBC News Dataset...
+[2026-06-25 01:41:54] [ModelTraining] [INFO] Loading 510 articles from 'business'
+[2026-06-25 01:42:03] [ModelTraining] [INFO] Loading 386 articles from 'entertainment'
+[2026-06-25 01:42:09] [ModelTraining] [INFO] Loading 417 articles from 'politics'
+[2026-06-25 01:42:16] [ModelTraining] [INFO] Loading 511 articles from 'sport'
+[2026-06-25 01:42:25] [ModelTraining] [INFO] Loading 401 articles from 'tech'
+[2026-06-25 01:42:32] [ModelTraining] [INFO] Loaded 2225 articles across 5 categories
+[2026-06-25 01:42:32] [ModelTraining] [INFO] Dataset distribution:
+category
+sport            511
+business         510
+politics         417
+tech             401
+entertainment    386
+[2026-06-25 01:42:32] [ModelTraining] [INFO] 
+[Step 2] Preprocessing text...
+[2026-06-25 01:42:32] [ModelTraining] [INFO] 
+[Step 3] Splitting into train/test sets...
+[2026-06-25 01:42:32] [ModelTraining] [INFO] Train size: 1780, Test size: 445
+[2026-06-25 01:42:32] [ModelTraining] [INFO] 
+[Step 4] Fitting TF-IDF Vectorizer...
+[2026-06-25 01:42:36] [ModelTraining] [INFO] TF-IDF matrix shape: (1780, 10000)
+[2026-06-25 01:42:36] [ModelTraining] [INFO] 
+[Step 5] Training SVM (Linear Kernel)...
+[2026-06-25 01:42:40] [ModelTraining] [INFO] SVM Training time: 4.69s
+[2026-06-25 01:42:40] [ModelTraining] [INFO] SVM Accuracy:  0.9865 (98.7%)
+[2026-06-25 01:42:40] [ModelTraining] [INFO] SVM Precision: 0.9868
+[2026-06-25 01:42:40] [ModelTraining] [INFO] SVM Recall:    0.9865
+[2026-06-25 01:42:40] [ModelTraining] [INFO] SVM F1 Score:  0.9865
+[2026-06-25 01:42:40] [ModelTraining] [INFO] 
+[Step 6] Training Naive Bayes (Multinomial)...
+[2026-06-25 01:42:40] [ModelTraining] [INFO] NB Training time: 0.01s
+[2026-06-25 01:42:40] [ModelTraining] [INFO] NB Accuracy:  0.9865 (98.7%)
+[2026-06-25 01:42:40] [ModelTraining] [INFO] NB Precision: 0.9868
+[2026-06-25 01:42:40] [ModelTraining] [INFO] NB Recall:    0.9865
+[2026-06-25 01:42:40] [ModelTraining] [INFO] NB F1 Score:  0.9865
+[2026-06-25 01:42:40] [ModelTraining] [INFO] 
+[Step 8] Saving trained models...
+[2026-06-25 01:42:41] [ModelTraining] [INFO] TF-IDF Vectorizer saved to: C:\Users\nnama\OneDrive\Attachments\Desktop\mtech_2sem\NLP\newsproject\models\trained\tfidf_vectorizer_v1.joblib
+[2026-06-25 01:42:41] [ModelTraining] [INFO] SVM Model saved to:         C:\Users\nnama\OneDrive\Attachments\Desktop\mtech_2sem\NLP\newsproject\models\trained\category_svm_v1.joblib
+[2026-06-25 01:42:41] [ModelTraining] [INFO] NB Model saved to:          C:\Users\nnama\OneDrive\Attachments\Desktop\mtech_2sem\NLP\newsproject\models\trained\category_nb_v1.joblib
+[2026-06-25 01:42:41] [ModelTraining] [INFO] 
+[Step 9] Saving evaluation report...
+[2026-06-25 01:42:41] [ModelTraining] [INFO] Evaluation report saved to: C:\Users\nnama\OneDrive\Attachments\Desktop\mtech_2sem\NLP\newsproject\reports\model_evaluation.json
+[2026-06-25 01:47:14] [Pipeline] [INFO] ============================================================
+[2026-06-25 01:47:14] [Pipeline] [INFO] STARTING NEWS ANALYSIS PIPELINE
+[2026-06-25 01:47:14] [Pipeline] [INFO] ============================================================
+[2026-06-25 01:47:14] [Pipeline] [INFO] [Stage 1] Document Processing...
+[2026-06-25 01:47:14] [Document Processing Agent] [INFO] Agent started: Document Processing Agent
+[2026-06-25 01:47:14] [Document Processing Agent] [INFO] Agent completed successfully: Document Processing Agent
+[2026-06-25 01:47:14] [Document Processing Agent] [INFO] Processed document: 191 characters
+[2026-06-25 01:47:14] [Pipeline] [INFO] [Stage 2] Article Segmentation...
+[2026-06-25 01:47:14] [Article Segmentation Agent] [INFO] Agent started: Article Segmentation Agent
+[2026-06-25 01:47:14] [Article Segmentation Agent] [INFO] Attempting Gemini article segmentation
+[2026-06-25 01:47:16] [Article Segmentation Agent] [INFO] Gemini detected 1 article(s)
+[2026-06-25 01:47:16] [Article Segmentation Agent] [INFO] Agent completed successfully: Article Segmentation Agent
+[2026-06-25 01:47:16] [Article Segmentation Agent] [INFO] Segmented into 1 article(s)
+[2026-06-25 01:47:16] [Pipeline] [INFO] [Stage 3] Analysis (monitored by Agent 7)...
+[2026-06-25 01:47:16] [Pipeline] [INFO]   → Running Category Classification...
+[2026-06-25 01:47:16] [Category Classification Agent] [INFO] Agent started: Category Classification Agent
+[2026-06-25 01:47:19] [ModelManager] [INFO] Model loaded and cached: tfidf_vectorizer
+[2026-06-25 01:47:19] [ModelManager] [INFO] Model loaded and cached: svm
+[2026-06-25 01:47:19] [Category Classification Agent] [INFO] Agent completed successfully: Category Classification Agent
+[2026-06-25 01:47:19] [Pipeline] [INFO]   → Running Sentiment Analysis...
+[2026-06-25 01:47:19] [Sentiment Analysis Agent] [INFO] Agent started: Sentiment Analysis Agent
+[2026-06-25 01:47:36] [ModelManager] [INFO] Loading sentiment model: cardiffnlp/twitter-roberta-base-sentiment-latest
+[2026-06-25 01:47:39] [ModelManager] [INFO] Model loaded and cached: distilbert_sentiment
+[2026-06-25 01:47:39] [Sentiment Analysis Agent] [INFO] Agent completed successfully: Sentiment Analysis Agent
+[2026-06-25 01:47:39] [Pipeline] [INFO]   → Running Keyword Extraction...
+[2026-06-25 01:47:39] [Keyword Extraction Agent] [INFO] Agent started: Keyword Extraction Agent
+[2026-06-25 01:47:39] [Keyword Extraction Agent] [INFO] Agent completed successfully: Keyword Extraction Agent
+[2026-06-25 01:47:39] [Keyword Extraction Agent] [INFO] Extracted 10 keywords with TF-IDF
+[2026-06-25 01:47:39] [Pipeline] [INFO]   → Running Summarization...
+[2026-06-25 01:47:39] [Summarization Agent] [INFO] Agent started: Summarization Agent
+[2026-06-25 01:47:39] [ModelManager] [INFO] Loading BART summarizer: facebook/bart-large-cnn
+[2026-06-25 01:47:45] [ModelManager] [INFO] Model loaded and cached: bart_summarizer
+[2026-06-25 01:47:52] [Summarization Agent] [WARNING] Poor BART summary detected (27/26 words). Switching to TextRank.
+[2026-06-25 01:47:54] [Summarization Agent] [INFO] Agent completed successfully: Summarization Agent
+[2026-06-25 01:47:54] [Pipeline] [INFO] [Stage 4] Computing System Health...
+[2026-06-25 01:47:54] [Monitor Agent] [INFO] Agent started: Monitor Agent
+[2026-06-25 01:47:54] [Monitor Agent] [INFO] Agent completed successfully: Monitor Agent
+[2026-06-25 01:47:54] [Monitor Agent] [INFO] System Health Score: 90%
+[2026-06-25 01:47:54] [Pipeline] [INFO] [Stage 5] Generating Report...
+[2026-06-25 01:47:54] [Report Generator Agent] [INFO] Agent started: Report Generator Agent
+[2026-06-25 01:47:54] [PDFGenerator] [INFO] PDF report generated: C:\Users\nnama\OneDrive\Attachments\Desktop\mtech_2sem\NLP\newsproject\reports\news_report_20260625_014754.pdf
+[2026-06-25 01:47:54] [Report Generator Agent] [INFO] Agent completed successfully: Report Generator Agent
+[2026-06-25 01:47:54] [Report Generator Agent] [INFO] Report generated: JSON + PDF (C:\Users\nnama\OneDrive\Attachments\Desktop\mtech_2sem\NLP\newsproject\reports\news_report_20260625_014754.pdf)
+[2026-06-25 01:47:54] [Pipeline] [INFO] [Stage 6] Initializing Q&A Agent...
+[2026-06-25 01:47:55] [ModelManager] [INFO] Model unloaded: svm
+[2026-06-25 01:47:55] [ModelManager] [INFO] Model unloaded: tfidf_vectorizer
+[2026-06-25 01:47:55] [ModelManager] [INFO] Model unloaded: distilbert_sentiment
+[2026-06-25 01:47:56] [ModelManager] [INFO] Model unloaded: bart_summarizer
+[2026-06-25 01:47:56] [ModelManager] [INFO] Analysis models unloaded for Q&A mode.
+[2026-06-25 01:47:56] [News Q&A Agent] [INFO] Agent started: News Q&A Agent
+[2026-06-25 01:47:57] [ModelManager] [INFO] Loading Sentence Transformer: all-MiniLM-L6-v2
+[2026-06-25 01:48:01] [ModelManager] [INFO] Model loaded and cached: sentence_transformer
+[2026-06-25 01:48:01] [News Q&A Agent] [INFO] Agent completed successfully: News Q&A Agent
+[2026-06-25 01:48:01] [News Q&A Agent] [INFO] Q&A Agent initialized and ready
+[2026-06-25 01:48:01] [Pipeline] [INFO] ============================================================
+[2026-06-25 01:48:01] [Pipeline] [INFO] PIPELINE COMPLETE
+[2026-06-25 01:48:01] [Pipeline] [INFO] System Health: 90%
+[2026-06-25 01:48:01] [Pipeline] [INFO] ============================================================
+[2026-06-25 01:50:51] [Pipeline] [INFO] ============================================================
+[2026-06-25 01:50:51] [Pipeline] [INFO] STARTING NEWS ANALYSIS PIPELINE
+[2026-06-25 01:50:51] [Pipeline] [INFO] ============================================================
+[2026-06-25 01:50:51] [Pipeline] [INFO] [Stage 1] Document Processing...
+[2026-06-25 01:50:51] [Document Processing Agent] [INFO] Agent started: Document Processing Agent
+[2026-06-25 01:50:51] [Document Processing Agent] [INFO] Agent completed successfully: Document Processing Agent
+[2026-06-25 01:50:51] [Document Processing Agent] [INFO] Processed document: 191 characters
+[2026-06-25 01:50:51] [Pipeline] [INFO] [Stage 2] Article Segmentation...
+[2026-06-25 01:50:51] [Article Segmentation Agent] [INFO] Agent started: Article Segmentation Agent
+[2026-06-25 01:50:51] [Article Segmentation Agent] [INFO] Attempting Gemini article segmentation
+[2026-06-25 01:50:54] [Article Segmentation Agent] [INFO] Gemini detected 1 article(s)
+[2026-06-25 01:50:54] [Article Segmentation Agent] [INFO] Agent completed successfully: Article Segmentation Agent
+[2026-06-25 01:50:54] [Article Segmentation Agent] [INFO] Segmented into 1 article(s)
+[2026-06-25 01:50:54] [Pipeline] [INFO] [Stage 3] Analysis (monitored by Agent 7)...
+[2026-06-25 01:50:54] [Pipeline] [INFO]   → Running Category Classification...
+[2026-06-25 01:50:54] [Category Classification Agent] [INFO] Agent started: Category Classification Agent
+[2026-06-25 01:50:57] [ModelManager] [INFO] Model loaded and cached: tfidf_vectorizer
+[2026-06-25 01:50:58] [ModelManager] [INFO] Model loaded and cached: svm
+[2026-06-25 01:50:58] [Category Classification Agent] [INFO] Agent completed successfully: Category Classification Agent
+[2026-06-25 01:50:58] [Pipeline] [INFO]   → Running Sentiment Analysis...
+[2026-06-25 01:50:58] [Sentiment Analysis Agent] [INFO] Agent started: Sentiment Analysis Agent
+[2026-06-25 01:51:07] [ModelManager] [INFO] Loading sentiment model: cardiffnlp/twitter-roberta-base-sentiment-latest
+[2026-06-25 01:51:10] [ModelManager] [INFO] Model loaded and cached: distilbert_sentiment
+[2026-06-25 01:51:10] [Sentiment Analysis Agent] [INFO] Agent completed successfully: Sentiment Analysis Agent
+[2026-06-25 01:51:10] [Pipeline] [INFO]   → Running Keyword Extraction...
+[2026-06-25 01:51:10] [Keyword Extraction Agent] [INFO] Agent started: Keyword Extraction Agent
+[2026-06-25 01:51:10] [Keyword Extraction Agent] [INFO] Agent completed successfully: Keyword Extraction Agent
+[2026-06-25 01:51:10] [Keyword Extraction Agent] [INFO] Extracted 10 keywords with TF-IDF
+[2026-06-25 01:51:10] [Pipeline] [INFO]   → Running Summarization...
+[2026-06-25 01:51:10] [Summarization Agent] [INFO] Agent started: Summarization Agent
+[2026-06-25 01:51:10] [ModelManager] [INFO] Loading BART summarizer: facebook/bart-large-cnn
+[2026-06-25 01:51:15] [ModelManager] [INFO] Model loaded and cached: bart_summarizer
+[2026-06-25 01:51:22] [Summarization Agent] [WARNING] Poor BART summary detected (27/26 words). Switching to TextRank.
+[2026-06-25 01:51:23] [Summarization Agent] [INFO] Agent completed successfully: Summarization Agent
+[2026-06-25 01:51:23] [Pipeline] [INFO] [Stage 4] Computing System Health...
+[2026-06-25 01:51:23] [Monitor Agent] [INFO] Agent started: Monitor Agent
+[2026-06-25 01:51:23] [Monitor Agent] [INFO] Agent completed successfully: Monitor Agent
+[2026-06-25 01:51:23] [Monitor Agent] [INFO] System Health Score: 90%
+[2026-06-25 01:51:23] [Pipeline] [INFO] [Stage 5] Generating Report...
+[2026-06-25 01:51:23] [Report Generator Agent] [INFO] Agent started: Report Generator Agent
+[2026-06-25 01:51:23] [PDFGenerator] [INFO] PDF report generated: C:\Users\nnama\OneDrive\Attachments\Desktop\mtech_2sem\NLP\newsproject\reports\news_report_20260625_015123.pdf
+[2026-06-25 01:51:23] [Report Generator Agent] [INFO] Agent completed successfully: Report Generator Agent
+[2026-06-25 01:51:23] [Report Generator Agent] [INFO] Report generated: JSON + PDF (C:\Users\nnama\OneDrive\Attachments\Desktop\mtech_2sem\NLP\newsproject\reports\news_report_20260625_015123.pdf)
+[2026-06-25 01:51:23] [Pipeline] [INFO] [Stage 6] Initializing Q&A Agent...
+[2026-06-25 01:51:23] [ModelManager] [INFO] Model unloaded: svm
+[2026-06-25 01:51:23] [ModelManager] [INFO] Model unloaded: tfidf_vectorizer
+[2026-06-25 01:51:24] [ModelManager] [INFO] Model unloaded: distilbert_sentiment
+[2026-06-25 01:51:24] [ModelManager] [INFO] Model unloaded: bart_summarizer
+[2026-06-25 01:51:24] [ModelManager] [INFO] Analysis models unloaded for Q&A mode.
+[2026-06-25 01:51:24] [News Q&A Agent] [INFO] Agent started: News Q&A Agent
+[2026-06-25 01:51:25] [ModelManager] [INFO] Loading Sentence Transformer: all-MiniLM-L6-v2
+[2026-06-25 01:51:29] [ModelManager] [INFO] Model loaded and cached: sentence_transformer
+[2026-06-25 01:51:29] [News Q&A Agent] [INFO] Agent completed successfully: News Q&A Agent
+[2026-06-25 01:51:29] [News Q&A Agent] [INFO] Q&A Agent initialized and ready
+[2026-06-25 01:51:29] [Pipeline] [INFO] ============================================================
+[2026-06-25 01:51:29] [Pipeline] [INFO] PIPELINE COMPLETE
+[2026-06-25 01:51:29] [Pipeline] [INFO] System Health: 90%
+[2026-06-25 01:51:29] [Pipeline] [INFO] ============================================================
+[2026-06-25 10:57:59] [Pipeline] [INFO] ============================================================
+[2026-06-25 10:57:59] [Pipeline] [INFO] STARTING NEWS ANALYSIS PIPELINE
+[2026-06-25 10:57:59] [Pipeline] [INFO] ============================================================
+[2026-06-25 10:57:59] [Pipeline] [INFO] [Stage 1] Document Processing...
+[2026-06-25 10:57:59] [Document Processing Agent] [INFO] Agent started: Document Processing Agent
+[2026-06-25 10:57:59] [Document Processing Agent] [INFO] Agent completed successfully: Document Processing Agent
+[2026-06-25 10:57:59] [Document Processing Agent] [INFO] Processed document: 381 characters
+[2026-06-25 10:57:59] [Pipeline] [INFO] [Stage 2] Article Segmentation...
+[2026-06-25 10:57:59] [Article Segmentation Agent] [INFO] Agent started: Article Segmentation Agent
+[2026-06-25 10:57:59] [Article Segmentation Agent] [INFO] Attempting Gemini article segmentation
+[2026-06-25 10:58:02] [Article Segmentation Agent] [INFO] Gemini detected 1 article(s)
+[2026-06-25 10:58:02] [Article Segmentation Agent] [INFO] Agent completed successfully: Article Segmentation Agent
+[2026-06-25 10:58:02] [Article Segmentation Agent] [INFO] Segmented into 1 article(s)
+[2026-06-25 10:58:02] [Pipeline] [INFO] [Stage 3] Analysis (monitored by Agent 7)...
+[2026-06-25 10:58:02] [Pipeline] [INFO]   → Running Category Classification...
+[2026-06-25 10:58:02] [Category Classification Agent] [INFO] Agent started: Category Classification Agent
+[2026-06-25 10:58:07] [ModelManager] [INFO] Model loaded and cached: tfidf_vectorizer
+[2026-06-25 10:58:08] [ModelManager] [INFO] Model loaded and cached: svm
+[2026-06-25 10:58:08] [Category Classification Agent] [INFO] Agent completed successfully: Category Classification Agent
+[2026-06-25 10:58:08] [Pipeline] [INFO]   → Running Sentiment Analysis...
+[2026-06-25 10:58:08] [Sentiment Analysis Agent] [INFO] Agent started: Sentiment Analysis Agent
+[2026-06-25 10:58:22] [ModelManager] [INFO] Loading sentiment model: cardiffnlp/twitter-roberta-base-sentiment-latest
+[2026-06-25 10:58:25] [ModelManager] [INFO] Model loaded and cached: distilbert_sentiment
+[2026-06-25 10:58:27] [Sentiment Analysis Agent] [INFO] Agent completed successfully: Sentiment Analysis Agent
+[2026-06-25 10:58:27] [Pipeline] [INFO]   → Running Keyword Extraction...
+[2026-06-25 10:58:27] [Keyword Extraction Agent] [INFO] Agent started: Keyword Extraction Agent
+[2026-06-25 10:58:27] [Keyword Extraction Agent] [INFO] Agent completed successfully: Keyword Extraction Agent
+[2026-06-25 10:58:27] [Keyword Extraction Agent] [INFO] Extracted 10 keywords with TF-IDF
+[2026-06-25 10:58:27] [Pipeline] [INFO]   → Running Summarization...
+[2026-06-25 10:58:27] [Summarization Agent] [INFO] Agent started: Summarization Agent
+[2026-06-25 10:58:27] [ModelManager] [INFO] Loading BART summarizer: facebook/bart-large-cnn
+[2026-06-25 10:58:36] [ModelManager] [INFO] Model loaded and cached: bart_summarizer
+[2026-06-25 10:58:45] [Summarization Agent] [INFO] Agent completed successfully: Summarization Agent
+[2026-06-25 10:58:45] [Summarization Agent] [INFO] BART summary accepted: 27 words (article: 53 words)
+[2026-06-25 10:58:45] [Pipeline] [INFO] [Stage 4] Computing System Health...
+[2026-06-25 10:58:45] [Monitor Agent] [INFO] Agent started: Monitor Agent
+[2026-06-25 10:58:45] [Monitor Agent] [INFO] Agent completed successfully: Monitor Agent
+[2026-06-25 10:58:45] [Monitor Agent] [INFO] System Health Score: 95%
+[2026-06-25 10:58:45] [Pipeline] [INFO] [Stage 5] Generating Report...
+[2026-06-25 10:58:45] [Report Generator Agent] [INFO] Agent started: Report Generator Agent
+[2026-06-25 10:58:45] [PDFGenerator] [INFO] PDF report generated: C:\Users\nnama\OneDrive\Attachments\Desktop\mtech_2sem\NLP\newsproject\reports\news_report_20260625_105845.pdf
+[2026-06-25 10:58:45] [Report Generator Agent] [INFO] Agent completed successfully: Report Generator Agent
+[2026-06-25 10:58:45] [Report Generator Agent] [INFO] Report generated: JSON + PDF (C:\Users\nnama\OneDrive\Attachments\Desktop\mtech_2sem\NLP\newsproject\reports\news_report_20260625_105845.pdf)
+[2026-06-25 10:58:45] [Pipeline] [INFO] [Stage 6] Initializing Q&A Agent...
+[2026-06-25 10:58:46] [ModelManager] [INFO] Model unloaded: svm
+[2026-06-25 10:58:46] [ModelManager] [INFO] Model unloaded: tfidf_vectorizer
+[2026-06-25 10:58:46] [ModelManager] [INFO] Model unloaded: distilbert_sentiment
+[2026-06-25 10:58:47] [ModelManager] [INFO] Model unloaded: bart_summarizer
+[2026-06-25 10:58:47] [ModelManager] [INFO] Analysis models unloaded for Q&A mode.
+[2026-06-25 10:58:47] [News Q&A Agent] [INFO] Agent started: News Q&A Agent
+[2026-06-25 10:58:48] [ModelManager] [INFO] Loading Sentence Transformer: all-MiniLM-L6-v2
+[2026-06-25 10:58:56] [ModelManager] [INFO] Model loaded and cached: sentence_transformer
+[2026-06-25 10:58:56] [News Q&A Agent] [INFO] Agent completed successfully: News Q&A Agent
+[2026-06-25 10:58:56] [News Q&A Agent] [INFO] Q&A Agent initialized and ready
+[2026-06-25 10:58:56] [Pipeline] [INFO] ============================================================
+[2026-06-25 10:58:56] [Pipeline] [INFO] PIPELINE COMPLETE
+[2026-06-25 10:58:56] [Pipeline] [INFO] System Health: 95%
+[2026-06-25 10:58:56] [Pipeline] [INFO] ============================================================
+[2026-06-25 11:57:50] [Pipeline] [INFO] ============================================================
+[2026-06-25 11:57:50] [Pipeline] [INFO] STARTING NEWS ANALYSIS PIPELINE
+[2026-06-25 11:57:50] [Pipeline] [INFO] ============================================================
+[2026-06-25 11:57:50] [Pipeline] [INFO] [Stage 1] Document Processing...
+[2026-06-25 11:57:50] [Document Processing Agent] [INFO] Agent started: Document Processing Agent
+[2026-06-25 11:57:50] [Document Processing Agent] [INFO] Agent completed successfully: Document Processing Agent
+[2026-06-25 11:57:50] [Document Processing Agent] [INFO] Processed document: 588 characters
+[2026-06-25 11:57:50] [Pipeline] [INFO] [Stage 2] Article Segmentation...
+[2026-06-25 11:57:50] [Article Segmentation Agent] [INFO] Agent started: Article Segmentation Agent
+[2026-06-25 11:57:50] [Article Segmentation Agent] [INFO] Attempting Gemini article segmentation
+[2026-06-25 11:57:53] [Article Segmentation Agent] [INFO] Gemini detected 1 article(s)
+[2026-06-25 11:57:53] [Article Segmentation Agent] [INFO] Agent completed successfully: Article Segmentation Agent
+[2026-06-25 11:57:53] [Article Segmentation Agent] [INFO] Segmented into 1 article(s)
+[2026-06-25 11:57:53] [Pipeline] [INFO] [Stage 3] Analysis (monitored by Agent 7)...
+[2026-06-25 11:57:53] [Pipeline] [INFO]   → Running Category Classification...
+[2026-06-25 11:57:53] [Category Classification Agent] [INFO] Agent started: Category Classification Agent
+[2026-06-25 11:57:56] [ModelManager] [INFO] Model loaded and cached: tfidf_vectorizer
+[2026-06-25 11:57:56] [ModelManager] [INFO] Model loaded and cached: logistic_regression
+[2026-06-25 11:57:56] [Category Classification Agent] [INFO] Agent completed successfully: Category Classification Agent
+[2026-06-25 11:57:56] [Pipeline] [INFO]   → Running Sentiment Analysis...
+[2026-06-25 11:57:56] [Sentiment Analysis Agent] [INFO] Agent started: Sentiment Analysis Agent
+[2026-06-25 11:58:07] [ModelManager] [INFO] Loading sentiment model: cardiffnlp/twitter-roberta-base-sentiment-latest
+[2026-06-25 11:58:11] [ModelManager] [INFO] Model loaded and cached: distilbert_sentiment
+[2026-06-25 11:58:12] [Sentiment Analysis Agent] [INFO] Agent completed successfully: Sentiment Analysis Agent
+[2026-06-25 11:58:12] [Pipeline] [INFO]   → Running Keyword Extraction...
+[2026-06-25 11:58:12] [Keyword Extraction Agent] [INFO] Agent started: Keyword Extraction Agent
+[2026-06-25 11:58:12] [Keyword Extraction Agent] [INFO] Agent completed successfully: Keyword Extraction Agent
+[2026-06-25 11:58:12] [Keyword Extraction Agent] [INFO] Extracted 10 keywords with TF-IDF
+[2026-06-25 11:58:12] [Pipeline] [INFO]   → Running Summarization...
+[2026-06-25 11:58:12] [Summarization Agent] [INFO] Agent started: Summarization Agent
+[2026-06-25 11:58:12] [ModelManager] [INFO] Loading BART summarizer: facebook/bart-large-cnn
+[2026-06-25 11:58:16] [ModelManager] [INFO] Model loaded and cached: bart_summarizer
+[2026-06-25 11:58:27] [Summarization Agent] [INFO] Agent completed successfully: Summarization Agent
+[2026-06-25 11:58:27] [Summarization Agent] [INFO] BART summary accepted: 35 words (article: 82 words)
+[2026-06-25 11:58:27] [Pipeline] [INFO] [Stage 4] Computing System Health...
+[2026-06-25 11:58:27] [Monitor Agent] [INFO] Agent started: Monitor Agent
+[2026-06-25 11:58:27] [Monitor Agent] [INFO] Agent completed successfully: Monitor Agent
+[2026-06-25 11:58:27] [Monitor Agent] [INFO] System Health Score: 100%
+[2026-06-25 11:58:27] [Pipeline] [INFO] [Stage 5] Generating Report...
+[2026-06-25 11:58:27] [Report Generator Agent] [INFO] Agent started: Report Generator Agent
+[2026-06-25 11:58:27] [PDFGenerator] [INFO] PDF report generated: C:\Users\nnama\OneDrive\Attachments\Desktop\mtech_2sem\NLP\newsproject\reports\news_report_20260625_115827.pdf
+[2026-06-25 11:58:27] [Report Generator Agent] [INFO] Agent completed successfully: Report Generator Agent
+[2026-06-25 11:58:27] [Report Generator Agent] [INFO] Report generated: JSON + PDF (C:\Users\nnama\OneDrive\Attachments\Desktop\mtech_2sem\NLP\newsproject\reports\news_report_20260625_115827.pdf)
+[2026-06-25 11:58:27] [Pipeline] [INFO] [Stage 6] Initializing Q&A Agent...
+[2026-06-25 11:58:27] [ModelManager] [INFO] Model unloaded: logistic_regression
+[2026-06-25 11:58:27] [ModelManager] [INFO] Model unloaded: tfidf_vectorizer
+[2026-06-25 11:58:27] [ModelManager] [INFO] Model unloaded: distilbert_sentiment
+[2026-06-25 11:58:28] [ModelManager] [INFO] Model unloaded: bart_summarizer
+[2026-06-25 11:58:28] [ModelManager] [INFO] Analysis models unloaded for Q&A mode.
+[2026-06-25 11:58:28] [News Q&A Agent] [INFO] Agent started: News Q&A Agent
+[2026-06-25 11:58:28] [ModelManager] [INFO] Loading Sentence Transformer: all-MiniLM-L6-v2
+[2026-06-25 11:58:35] [ModelManager] [INFO] Model loaded and cached: sentence_transformer
+[2026-06-25 11:58:35] [News Q&A Agent] [INFO] Agent completed successfully: News Q&A Agent
+[2026-06-25 11:58:35] [News Q&A Agent] [INFO] Q&A Agent initialized and ready
+[2026-06-25 11:58:35] [Pipeline] [INFO] ============================================================
+[2026-06-25 11:58:35] [Pipeline] [INFO] PIPELINE COMPLETE
+[2026-06-25 11:58:35] [Pipeline] [INFO] System Health: 100%
+[2026-06-25 11:58:35] [Pipeline] [INFO] ============================================================
+[2026-06-25 11:59:28] [Pipeline] [INFO] ============================================================
+[2026-06-25 11:59:28] [Pipeline] [INFO] STARTING NEWS ANALYSIS PIPELINE
+[2026-06-25 11:59:28] [Pipeline] [INFO] ============================================================
+[2026-06-25 11:59:28] [Pipeline] [INFO] [Stage 1] Document Processing...
+[2026-06-25 11:59:28] [Document Processing Agent] [INFO] Agent started: Document Processing Agent
+[2026-06-25 11:59:28] [Document Processing Agent] [INFO] Agent completed successfully: Document Processing Agent
+[2026-06-25 11:59:28] [Document Processing Agent] [INFO] Processed document: 566 characters
+[2026-06-25 11:59:28] [Pipeline] [INFO] [Stage 2] Article Segmentation...
+[2026-06-25 11:59:28] [Article Segmentation Agent] [INFO] Agent started: Article Segmentation Agent
+[2026-06-25 11:59:28] [Article Segmentation Agent] [INFO] Attempting Gemini article segmentation
+[2026-06-25 11:59:32] [Article Segmentation Agent] [INFO] Gemini detected 1 article(s)
+[2026-06-25 11:59:32] [Article Segmentation Agent] [INFO] Agent completed successfully: Article Segmentation Agent
+[2026-06-25 11:59:32] [Article Segmentation Agent] [INFO] Segmented into 1 article(s)
+[2026-06-25 11:59:32] [Pipeline] [INFO] [Stage 3] Analysis (monitored by Agent 7)...
+[2026-06-25 11:59:32] [Pipeline] [INFO]   → Running Category Classification...
+[2026-06-25 11:59:32] [Category Classification Agent] [INFO] Agent started: Category Classification Agent
+[2026-06-25 11:59:32] [ModelManager] [INFO] Model loaded and cached: tfidf_vectorizer
+[2026-06-25 11:59:32] [ModelManager] [INFO] Model loaded and cached: logistic_regression
+[2026-06-25 11:59:32] [Category Classification Agent] [INFO] Agent completed successfully: Category Classification Agent
+[2026-06-25 11:59:32] [Pipeline] [INFO]   → Running Sentiment Analysis...
+[2026-06-25 11:59:32] [Sentiment Analysis Agent] [INFO] Agent started: Sentiment Analysis Agent
+[2026-06-25 11:59:32] [ModelManager] [INFO] Loading sentiment model: cardiffnlp/twitter-roberta-base-sentiment-latest
+[2026-06-25 11:59:35] [ModelManager] [INFO] Model loaded and cached: distilbert_sentiment
+[2026-06-25 11:59:35] [Sentiment Analysis Agent] [INFO] Agent completed successfully: Sentiment Analysis Agent
+[2026-06-25 11:59:35] [Pipeline] [INFO]   → Running Keyword Extraction...
+[2026-06-25 11:59:35] [Keyword Extraction Agent] [INFO] Agent started: Keyword Extraction Agent
+[2026-06-25 11:59:35] [Keyword Extraction Agent] [INFO] Agent completed successfully: Keyword Extraction Agent
+[2026-06-25 11:59:35] [Keyword Extraction Agent] [INFO] Extracted 10 keywords with TF-IDF
+[2026-06-25 11:59:35] [Pipeline] [INFO]   → Running Summarization...
+[2026-06-25 11:59:35] [Summarization Agent] [INFO] Agent started: Summarization Agent
+[2026-06-25 11:59:35] [ModelManager] [INFO] Loading BART summarizer: facebook/bart-large-cnn
+[2026-06-25 11:59:40] [ModelManager] [INFO] Model loaded and cached: bart_summarizer
+[2026-06-25 11:59:49] [Summarization Agent] [INFO] Agent completed successfully: Summarization Agent
+[2026-06-25 11:59:49] [Summarization Agent] [INFO] BART summary accepted: 33 words (article: 75 words)
+[2026-06-25 11:59:49] [Pipeline] [INFO] [Stage 4] Computing System Health...
+[2026-06-25 11:59:49] [Monitor Agent] [INFO] Agent started: Monitor Agent
+[2026-06-25 11:59:49] [Monitor Agent] [INFO] Agent completed successfully: Monitor Agent
+[2026-06-25 11:59:49] [Monitor Agent] [INFO] System Health Score: 100%
+[2026-06-25 11:59:49] [Pipeline] [INFO] [Stage 5] Generating Report...
+[2026-06-25 11:59:49] [Report Generator Agent] [INFO] Agent started: Report Generator Agent
+[2026-06-25 11:59:49] [PDFGenerator] [INFO] PDF report generated: C:\Users\nnama\OneDrive\Attachments\Desktop\mtech_2sem\NLP\newsproject\reports\news_report_20260625_115949.pdf
+[2026-06-25 11:59:49] [Report Generator Agent] [INFO] Agent completed successfully: Report Generator Agent
+[2026-06-25 11:59:49] [Report Generator Agent] [INFO] Report generated: JSON + PDF (C:\Users\nnama\OneDrive\Attachments\Desktop\mtech_2sem\NLP\newsproject\reports\news_report_20260625_115949.pdf)
+[2026-06-25 11:59:49] [Pipeline] [INFO] [Stage 6] Initializing Q&A Agent...
+[2026-06-25 11:59:50] [ModelManager] [INFO] Model unloaded: logistic_regression
+[2026-06-25 11:59:50] [ModelManager] [INFO] Model unloaded: tfidf_vectorizer
+[2026-06-25 11:59:50] [ModelManager] [INFO] Model unloaded: distilbert_sentiment
+[2026-06-25 11:59:51] [ModelManager] [INFO] Model unloaded: bart_summarizer
+[2026-06-25 11:59:51] [ModelManager] [INFO] Analysis models unloaded for Q&A mode.
+[2026-06-25 11:59:51] [News Q&A Agent] [INFO] Agent started: News Q&A Agent
+[2026-06-25 11:59:51] [News Q&A Agent] [INFO] Agent completed successfully: News Q&A Agent
+[2026-06-25 11:59:51] [News Q&A Agent] [INFO] Q&A Agent initialized and ready
+[2026-06-25 11:59:51] [Pipeline] [INFO] ============================================================
+[2026-06-25 11:59:51] [Pipeline] [INFO] PIPELINE COMPLETE
+[2026-06-25 11:59:51] [Pipeline] [INFO] System Health: 100%
+[2026-06-25 11:59:51] [Pipeline] [INFO] ============================================================
+[2026-06-25 12:32:13] [Pipeline] [INFO] ============================================================
+[2026-06-25 12:32:13] [Pipeline] [INFO] STARTING NEWS ANALYSIS PIPELINE
+[2026-06-25 12:32:13] [Pipeline] [INFO] ============================================================
+[2026-06-25 12:32:13] [Pipeline] [INFO] [Stage 1] Document Processing...
+[2026-06-25 12:32:13] [Document Processing Agent] [INFO] Agent started: Document Processing Agent
+[2026-06-25 12:32:13] [Document Processing Agent] [INFO] Agent completed successfully: Document Processing Agent
+[2026-06-25 12:32:13] [Document Processing Agent] [INFO] Processed document: 532 characters
+[2026-06-25 12:32:13] [Pipeline] [INFO] [Stage 2] Article Segmentation...
+[2026-06-25 12:32:13] [Article Segmentation Agent] [INFO] Agent started: Article Segmentation Agent
+[2026-06-25 12:32:13] [Article Segmentation Agent] [INFO] Attempting Gemini article segmentation
+[2026-06-25 12:32:18] [Article Segmentation Agent] [WARNING] Gemini segmentation failed: 503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.', 'status': 'UNAVAILABLE'}}
+[2026-06-25 12:32:18] [Article Segmentation Agent] [INFO] Switching to heuristic segmenter
+[2026-06-25 12:32:18] [Article Segmentation Agent] [INFO] Agent completed successfully: Article Segmentation Agent
+[2026-06-25 12:32:18] [Article Segmentation Agent] [INFO] Segmented into 1 article(s)
+[2026-06-25 12:32:18] [Pipeline] [INFO] [Stage 3] Analysis (monitored by Agent 7)...
+[2026-06-25 12:32:18] [Pipeline] [INFO]   → Running Category Classification...
+[2026-06-25 12:32:18] [Category Classification Agent] [INFO] Agent started: Category Classification Agent
+[2026-06-25 12:32:18] [ModelManager] [INFO] Model loaded and cached: tfidf_vectorizer
+[2026-06-25 12:32:18] [ModelManager] [INFO] Model loaded and cached: logistic_regression
+[2026-06-25 12:32:18] [Category Classification Agent] [INFO] Agent completed successfully: Category Classification Agent
+[2026-06-25 12:32:18] [Pipeline] [INFO]   → Running Sentiment Analysis...
+[2026-06-25 12:32:18] [Sentiment Analysis Agent] [INFO] Agent started: Sentiment Analysis Agent
+[2026-06-25 12:32:18] [ModelManager] [INFO] Loading sentiment model: cardiffnlp/twitter-roberta-base-sentiment-latest
+[2026-06-25 12:32:21] [ModelManager] [INFO] Model loaded and cached: distilbert_sentiment
+[2026-06-25 12:32:22] [Sentiment Analysis Agent] [INFO] Agent completed successfully: Sentiment Analysis Agent
+[2026-06-25 12:32:22] [Pipeline] [INFO]   → Running Keyword Extraction...
+[2026-06-25 12:32:22] [Keyword Extraction Agent] [INFO] Agent started: Keyword Extraction Agent
+[2026-06-25 12:32:22] [Keyword Extraction Agent] [INFO] Agent completed successfully: Keyword Extraction Agent
+[2026-06-25 12:32:22] [Keyword Extraction Agent] [INFO] Extracted 10 keywords with TF-IDF
+[2026-06-25 12:32:22] [Pipeline] [INFO]   → Running Summarization...
+[2026-06-25 12:32:22] [Summarization Agent] [INFO] Agent started: Summarization Agent
+[2026-06-25 12:32:22] [ModelManager] [INFO] Loading BART summarizer: facebook/bart-large-cnn
+[2026-06-25 12:32:26] [ModelManager] [INFO] Model loaded and cached: bart_summarizer
+[2026-06-25 12:32:39] [Summarization Agent] [INFO] Agent completed successfully: Summarization Agent
+[2026-06-25 12:32:39] [Summarization Agent] [INFO] BART summary accepted: 39 words (article: 81 words)
+[2026-06-25 12:32:39] [Pipeline] [INFO] [Stage 4] Computing System Health...
+[2026-06-25 12:32:39] [Monitor Agent] [INFO] Agent started: Monitor Agent
+[2026-06-25 12:32:39] [Monitor Agent] [INFO] Agent completed successfully: Monitor Agent
+[2026-06-25 12:32:39] [Monitor Agent] [INFO] System Health Score: 100%
+[2026-06-25 12:32:39] [Pipeline] [INFO] [Stage 5] Generating Report...
+[2026-06-25 12:32:39] [Report Generator Agent] [INFO] Agent started: Report Generator Agent
+[2026-06-25 12:32:39] [PDFGenerator] [INFO] PDF report generated: C:\Users\nnama\OneDrive\Attachments\Desktop\mtech_2sem\NLP\newsproject\reports\news_report_20260625_123239.pdf
+[2026-06-25 12:32:39] [Report Generator Agent] [INFO] Agent completed successfully: Report Generator Agent
+[2026-06-25 12:32:39] [Report Generator Agent] [INFO] Report generated: JSON + PDF (C:\Users\nnama\OneDrive\Attachments\Desktop\mtech_2sem\NLP\newsproject\reports\news_report_20260625_123239.pdf)
+[2026-06-25 12:32:39] [Pipeline] [INFO] [Stage 6] Initializing Q&A Agent...
+[2026-06-25 12:32:40] [ModelManager] [INFO] Model unloaded: logistic_regression
+[2026-06-25 12:32:40] [ModelManager] [INFO] Model unloaded: tfidf_vectorizer
+[2026-06-25 12:32:41] [ModelManager] [INFO] Model unloaded: distilbert_sentiment
+[2026-06-25 12:32:41] [ModelManager] [INFO] Model unloaded: bart_summarizer
+[2026-06-25 12:32:41] [ModelManager] [INFO] Analysis models unloaded for Q&A mode.
+[2026-06-25 12:32:41] [News Q&A Agent] [INFO] Agent started: News Q&A Agent
+[2026-06-25 12:32:41] [News Q&A Agent] [INFO] Agent completed successfully: News Q&A Agent
+[2026-06-25 12:32:41] [News Q&A Agent] [INFO] Q&A Agent initialized and ready
+[2026-06-25 12:32:41] [Pipeline] [INFO] ============================================================
+[2026-06-25 12:32:41] [Pipeline] [INFO] PIPELINE COMPLETE
+[2026-06-25 12:32:41] [Pipeline] [INFO] System Health: 100%
+[2026-06-25 12:32:41] [Pipeline] [INFO] ============================================================
+[2026-06-25 12:50:24] [Pipeline] [INFO] ============================================================
+[2026-06-25 12:50:24] [Pipeline] [INFO] STARTING NEWS ANALYSIS PIPELINE
+[2026-06-25 12:50:24] [Pipeline] [INFO] ============================================================
+[2026-06-25 12:50:24] [Pipeline] [INFO] [Stage 1] Document Processing...
+[2026-06-25 12:50:24] [Document Processing Agent] [INFO] Agent started: Document Processing Agent
+[2026-06-25 12:50:24] [Document Processing Agent] [INFO] Agent completed successfully: Document Processing Agent
+[2026-06-25 12:50:24] [Document Processing Agent] [INFO] Processed document: 532 characters
+[2026-06-25 12:50:24] [Pipeline] [INFO] [Stage 2] Article Segmentation...
+[2026-06-25 12:50:24] [Article Segmentation Agent] [INFO] Agent started: Article Segmentation Agent
+[2026-06-25 12:50:24] [Article Segmentation Agent] [INFO] Attempting Gemini article segmentation
+[2026-06-25 12:50:28] [Article Segmentation Agent] [WARNING] Gemini segmentation failed: 503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.', 'status': 'UNAVAILABLE'}}
+[2026-06-25 12:50:28] [Article Segmentation Agent] [INFO] Switching to heuristic segmenter
+[2026-06-25 12:50:28] [Article Segmentation Agent] [INFO] Agent completed successfully: Article Segmentation Agent
+[2026-06-25 12:50:28] [Article Segmentation Agent] [INFO] Segmented into 1 article(s)
+[2026-06-25 12:50:28] [Pipeline] [INFO] [Stage 3] Analysis (monitored by Agent 7)...
+[2026-06-25 12:50:28] [Pipeline] [INFO]   → Running Category Classification...
+[2026-06-25 12:50:28] [Category Classification Agent] [INFO] Agent started: Category Classification Agent
+[2026-06-25 12:50:28] [ModelManager] [INFO] Model loaded and cached: tfidf_vectorizer
+[2026-06-25 12:50:28] [ModelManager] [INFO] Model loaded and cached: logistic_regression
+[2026-06-25 12:50:28] [Category Classification Agent] [INFO] Agent completed successfully: Category Classification Agent
+[2026-06-25 12:50:28] [Pipeline] [INFO]   → Running Sentiment Analysis...
+[2026-06-25 12:50:28] [Sentiment Analysis Agent] [INFO] Agent started: Sentiment Analysis Agent
+[2026-06-25 12:50:28] [ModelManager] [INFO] Loading sentiment model: cardiffnlp/twitter-roberta-base-sentiment-latest
+[2026-06-25 12:50:31] [ModelManager] [INFO] Model loaded and cached: distilbert_sentiment
+[2026-06-25 12:50:32] [Sentiment Analysis Agent] [INFO] Agent completed successfully: Sentiment Analysis Agent
+[2026-06-25 12:50:32] [Pipeline] [INFO]   → Running Keyword Extraction...
+[2026-06-25 12:50:32] [Keyword Extraction Agent] [INFO] Agent started: Keyword Extraction Agent
+[2026-06-25 12:50:32] [Keyword Extraction Agent] [INFO] Agent completed successfully: Keyword Extraction Agent
+[2026-06-25 12:50:32] [Keyword Extraction Agent] [INFO] Extracted 10 keywords with TF-IDF
+[2026-06-25 12:50:32] [Pipeline] [INFO]   → Running Summarization...
+[2026-06-25 12:50:32] [Summarization Agent] [INFO] Agent started: Summarization Agent
+[2026-06-25 12:50:32] [ModelManager] [INFO] Loading BART summarizer: facebook/bart-large-cnn
+[2026-06-25 12:50:36] [ModelManager] [INFO] Model loaded and cached: bart_summarizer
+[2026-06-25 12:50:49] [Summarization Agent] [INFO] Agent completed successfully: Summarization Agent
+[2026-06-25 12:50:49] [Summarization Agent] [INFO] BART summary accepted: 30 words (article: 81 words)
+[2026-06-25 12:50:49] [Pipeline] [INFO] [Stage 4] Computing System Health...
+[2026-06-25 12:50:49] [Monitor Agent] [INFO] Agent started: Monitor Agent
+[2026-06-25 12:50:49] [Monitor Agent] [INFO] Agent completed successfully: Monitor Agent
+[2026-06-25 12:50:49] [Monitor Agent] [INFO] System Health Score: 100%
+[2026-06-25 12:50:49] [Pipeline] [INFO] [Stage 5] Generating Report...
+[2026-06-25 12:50:49] [Report Generator Agent] [INFO] Agent started: Report Generator Agent
+[2026-06-25 12:50:49] [PDFGenerator] [INFO] PDF report generated: C:\Users\nnama\OneDrive\Attachments\Desktop\mtech_2sem\NLP\newsproject\reports\news_report_20260625_125049.pdf
+[2026-06-25 12:50:49] [Report Generator Agent] [INFO] Agent completed successfully: Report Generator Agent
+[2026-06-25 12:50:49] [Report Generator Agent] [INFO] Report generated: JSON + PDF (C:\Users\nnama\OneDrive\Attachments\Desktop\mtech_2sem\NLP\newsproject\reports\news_report_20260625_125049.pdf)
+[2026-06-25 12:50:49] [Pipeline] [INFO] [Stage 6] Initializing Q&A Agent...
+[2026-06-25 12:50:49] [ModelManager] [INFO] Model unloaded: logistic_regression
+[2026-06-25 12:50:49] [ModelManager] [INFO] Model unloaded: tfidf_vectorizer
+[2026-06-25 12:50:50] [ModelManager] [INFO] Model unloaded: distilbert_sentiment
+[2026-06-25 12:50:50] [ModelManager] [INFO] Model unloaded: bart_summarizer
+[2026-06-25 12:50:50] [ModelManager] [INFO] Analysis models unloaded for Q&A mode.
+[2026-06-25 12:50:50] [News Q&A Agent] [INFO] Agent started: News Q&A Agent
+[2026-06-25 12:50:50] [ModelManager] [INFO] Loading Sentence Transformer: all-MiniLM-L6-v2
+[2026-06-25 12:50:57] [ModelManager] [INFO] Model loaded and cached: sentence_transformer
+[2026-06-25 12:50:57] [News Q&A Agent] [INFO] Agent completed successfully: News Q&A Agent
+[2026-06-25 12:50:57] [News Q&A Agent] [INFO] Q&A Agent initialized and ready
+[2026-06-25 12:50:57] [Pipeline] [INFO] ============================================================
+[2026-06-25 12:50:57] [Pipeline] [INFO] PIPELINE COMPLETE
+[2026-06-25 12:50:57] [Pipeline] [INFO] System Health: 100%
+[2026-06-25 12:50:57] [Pipeline] [INFO] ============================================================
+[2026-06-25 23:48:29] [Pipeline] [INFO] ============================================================
+[2026-06-25 23:48:29] [Pipeline] [INFO] STARTING NEWS ANALYSIS PIPELINE
+[2026-06-25 23:48:29] [Pipeline] [INFO] ============================================================
+[2026-06-25 23:48:29] [Pipeline] [INFO] [Stage 1] Document Processing...
+[2026-06-25 23:48:29] [Document Processing Agent] [INFO] Agent started: Document Processing Agent
+[2026-06-25 23:48:29] [Document Processing Agent] [INFO] Agent completed successfully: Document Processing Agent
+[2026-06-25 23:48:29] [Document Processing Agent] [INFO] Processed document: 580 characters
+[2026-06-25 23:48:29] [Pipeline] [INFO] [Stage 2] Article Segmentation...
+[2026-06-25 23:48:29] [Article Segmentation Agent] [INFO] Agent started: Article Segmentation Agent
+[2026-06-25 23:48:29] [Article Segmentation Agent] [INFO] Attempting Gemini article segmentation
+[2026-06-25 23:48:33] [Article Segmentation Agent] [INFO] Gemini detected 1 article(s)
+[2026-06-25 23:48:33] [Article Segmentation Agent] [INFO] Agent completed successfully: Article Segmentation Agent
+[2026-06-25 23:48:33] [Article Segmentation Agent] [INFO] Segmented into 1 article(s)
+[2026-06-25 23:48:33] [Pipeline] [INFO] [Stage 3] Analysis (monitored by Agent 7)...
+[2026-06-25 23:48:33] [Pipeline] [INFO]   → Running Category Classification...
+[2026-06-25 23:48:33] [Category Classification Agent] [INFO] Agent started: Category Classification Agent
+[2026-06-25 23:48:53] [ModelManager] [INFO] Model loaded and cached: tfidf_vectorizer
+[2026-06-25 23:48:55] [ModelManager] [INFO] Model loaded and cached: logistic_regression
+[2026-06-25 23:48:55] [Category Classification Agent] [INFO] Agent completed successfully: Category Classification Agent
+[2026-06-25 23:48:55] [Pipeline] [INFO]   → Running Sentiment Analysis...
+[2026-06-25 23:48:55] [Sentiment Analysis Agent] [INFO] Agent started: Sentiment Analysis Agent
+[2026-06-25 23:49:15] [ModelManager] [INFO] Loading sentiment model: cardiffnlp/twitter-roberta-base-sentiment-latest
+[2026-06-25 23:49:18] [ModelManager] [INFO] Model loaded and cached: distilbert_sentiment
+[2026-06-25 23:49:19] [Sentiment Analysis Agent] [WARNING] DistilBERT confidence 68.4% below threshold 70%, but KEEPING result (DistilBERT at low confidence > VADER on news)
+[2026-06-25 23:49:19] [Sentiment Analysis Agent] [INFO] Agent completed successfully: Sentiment Analysis Agent
+[2026-06-25 23:49:19] [Pipeline] [INFO]   → Running Keyword Extraction...
+[2026-06-25 23:49:19] [Keyword Extraction Agent] [INFO] Agent started: Keyword Extraction Agent
+[2026-06-25 23:49:19] [Keyword Extraction Agent] [INFO] Agent completed successfully: Keyword Extraction Agent
+[2026-06-25 23:49:19] [Keyword Extraction Agent] [INFO] Extracted 10 keywords with TF-IDF
+[2026-06-25 23:49:19] [Pipeline] [INFO]   → Running Summarization...
+[2026-06-25 23:49:19] [Summarization Agent] [INFO] Agent started: Summarization Agent
+[2026-06-25 23:49:19] [ModelManager] [INFO] Loading BART summarizer: facebook/bart-large-cnn
+[2026-06-25 23:49:26] [ModelManager] [INFO] Model loaded and cached: bart_summarizer
+[2026-06-25 23:49:40] [Summarization Agent] [WARNING] Poor BART summary detected (16/98 words). Switching to TextRank.
+[2026-06-25 23:49:41] [Summarization Agent] [ERROR] BART failed: TextRank summary too similar to original article.. Attempting TextRank recovery.
+[2026-06-25 23:49:42] [Summarization Agent] [ERROR] Agent failed: Summarization Agent — Both BART and TextRank failed: TextRank summary too similar to original article. | TextRank summary too similar to original article.
+[2026-06-25 23:49:42] [Pipeline] [INFO] [Stage 4] Computing System Health...
+[2026-06-25 23:49:42] [Monitor Agent] [INFO] Agent started: Monitor Agent
+[2026-06-25 23:49:42] [Monitor Agent] [INFO] Agent completed successfully: Monitor Agent
+[2026-06-25 23:49:42] [Monitor Agent] [INFO] System Health Score: 75%
+[2026-06-25 23:49:42] [Pipeline] [INFO] [Stage 5] Generating Report...
+[2026-06-25 23:49:42] [Report Generator Agent] [INFO] Agent started: Report Generator Agent
+[2026-06-25 23:49:42] [PDFGenerator] [INFO] PDF report generated: C:\Users\nnama\OneDrive\Attachments\Desktop\mtech_2sem\NLP\newsproject\reports\news_report_20260625_234942.pdf
+[2026-06-25 23:49:42] [Report Generator Agent] [INFO] Agent completed successfully: Report Generator Agent
+[2026-06-25 23:49:42] [Report Generator Agent] [INFO] Report generated: JSON + PDF (C:\Users\nnama\OneDrive\Attachments\Desktop\mtech_2sem\NLP\newsproject\reports\news_report_20260625_234942.pdf)
+[2026-06-25 23:49:42] [Pipeline] [INFO] [Stage 6] Initializing Q&A Agent...
+[2026-06-25 23:49:42] [ModelManager] [INFO] Model unloaded: logistic_regression
+[2026-06-25 23:49:42] [ModelManager] [INFO] Model unloaded: tfidf_vectorizer
+[2026-06-25 23:49:43] [ModelManager] [INFO] Model unloaded: distilbert_sentiment
+[2026-06-25 23:49:43] [ModelManager] [INFO] Model unloaded: bart_summarizer
+[2026-06-25 23:49:43] [ModelManager] [INFO] Analysis models unloaded for Q&A mode.
+[2026-06-25 23:49:43] [News Q&A Agent] [INFO] Agent started: News Q&A Agent
+[2026-06-25 23:49:44] [ModelManager] [INFO] Loading Sentence Transformer: all-MiniLM-L6-v2
+[2026-06-25 23:49:48] [ModelManager] [INFO] Model loaded and cached: sentence_transformer
+[2026-06-25 23:49:48] [News Q&A Agent] [INFO] Agent completed successfully: News Q&A Agent
+[2026-06-25 23:49:48] [News Q&A Agent] [INFO] Q&A Agent initialized and ready
+[2026-06-25 23:49:48] [Pipeline] [INFO] ============================================================
+[2026-06-25 23:49:48] [Pipeline] [INFO] PIPELINE COMPLETE
+[2026-06-25 23:49:48] [Pipeline] [INFO] System Health: 75%
+[2026-06-25 23:49:48] [Pipeline] [INFO] ============================================================
+[2026-06-25 23:50:32] [Pipeline] [INFO] ============================================================
+[2026-06-25 23:50:32] [Pipeline] [INFO] STARTING NEWS ANALYSIS PIPELINE
+[2026-06-25 23:50:32] [Pipeline] [INFO] ============================================================
+[2026-06-25 23:50:32] [Pipeline] [INFO] [Stage 1] Document Processing...
+[2026-06-25 23:50:32] [Document Processing Agent] [INFO] Agent started: Document Processing Agent
+[2026-06-25 23:50:32] [Document Processing Agent] [INFO] Agent completed successfully: Document Processing Agent
+[2026-06-25 23:50:32] [Document Processing Agent] [INFO] Processed document: 586 characters
+[2026-06-25 23:50:32] [Pipeline] [INFO] [Stage 2] Article Segmentation...
+[2026-06-25 23:50:32] [Article Segmentation Agent] [INFO] Agent started: Article Segmentation Agent
+[2026-06-25 23:50:32] [Article Segmentation Agent] [INFO] Attempting Gemini article segmentation
+[2026-06-25 23:50:36] [Article Segmentation Agent] [INFO] Gemini detected 1 article(s)
+[2026-06-25 23:50:36] [Article Segmentation Agent] [INFO] Agent completed successfully: Article Segmentation Agent
+[2026-06-25 23:50:36] [Article Segmentation Agent] [INFO] Segmented into 1 article(s)
+[2026-06-25 23:50:36] [Pipeline] [INFO] [Stage 3] Analysis (monitored by Agent 7)...
+[2026-06-25 23:50:36] [Pipeline] [INFO]   → Running Category Classification...
+[2026-06-25 23:50:36] [Category Classification Agent] [INFO] Agent started: Category Classification Agent
+[2026-06-25 23:50:36] [ModelManager] [INFO] Model loaded and cached: tfidf_vectorizer
+[2026-06-25 23:50:36] [ModelManager] [INFO] Model loaded and cached: logistic_regression
+[2026-06-25 23:50:36] [Category Classification Agent] [INFO] Agent completed successfully: Category Classification Agent
+[2026-06-25 23:50:36] [Pipeline] [INFO]   → Running Sentiment Analysis...
+[2026-06-25 23:50:36] [Sentiment Analysis Agent] [INFO] Agent started: Sentiment Analysis Agent
+[2026-06-25 23:50:36] [ModelManager] [INFO] Loading sentiment model: cardiffnlp/twitter-roberta-base-sentiment-latest
+[2026-06-25 23:50:38] [ModelManager] [INFO] Model loaded and cached: distilbert_sentiment
+[2026-06-25 23:50:38] [Sentiment Analysis Agent] [WARNING] DistilBERT confidence 68.2% below threshold 70%, but KEEPING result (DistilBERT at low confidence > VADER on news)
+[2026-06-25 23:50:38] [Sentiment Analysis Agent] [INFO] Agent completed successfully: Sentiment Analysis Agent
+[2026-06-25 23:50:38] [Pipeline] [INFO]   → Running Keyword Extraction...
+[2026-06-25 23:50:38] [Keyword Extraction Agent] [INFO] Agent started: Keyword Extraction Agent
+[2026-06-25 23:50:38] [Keyword Extraction Agent] [INFO] Agent completed successfully: Keyword Extraction Agent
+[2026-06-25 23:50:38] [Keyword Extraction Agent] [INFO] Extracted 10 keywords with TF-IDF
+[2026-06-25 23:50:38] [Pipeline] [INFO]   → Running Summarization...
+[2026-06-25 23:50:38] [Summarization Agent] [INFO] Agent started: Summarization Agent
+[2026-06-25 23:50:38] [ModelManager] [INFO] Loading BART summarizer: facebook/bart-large-cnn
+[2026-06-25 23:50:43] [ModelManager] [INFO] Model loaded and cached: bart_summarizer
+[2026-06-25 23:50:57] [Summarization Agent] [WARNING] Poor BART summary detected (16/99 words). Switching to TextRank.
+[2026-06-25 23:50:57] [Summarization Agent] [ERROR] BART failed: TextRank summary too similar to original article.. Attempting TextRank recovery.
+[2026-06-25 23:50:57] [Summarization Agent] [ERROR] Agent failed: Summarization Agent — Both BART and TextRank failed: TextRank summary too similar to original article. | TextRank summary too similar to original article.
+[2026-06-25 23:50:57] [Pipeline] [INFO] [Stage 4] Computing System Health...
+[2026-06-25 23:50:57] [Monitor Agent] [INFO] Agent started: Monitor Agent
+[2026-06-25 23:50:57] [Monitor Agent] [INFO] Agent completed successfully: Monitor Agent
+[2026-06-25 23:50:57] [Monitor Agent] [INFO] System Health Score: 75%
+[2026-06-25 23:50:57] [Pipeline] [INFO] [Stage 5] Generating Report...
+[2026-06-25 23:50:57] [Report Generator Agent] [INFO] Agent started: Report Generator Agent
+[2026-06-25 23:50:57] [PDFGenerator] [INFO] PDF report generated: C:\Users\nnama\OneDrive\Attachments\Desktop\mtech_2sem\NLP\newsproject\reports\news_report_20260625_235057.pdf
+[2026-06-25 23:50:57] [Report Generator Agent] [INFO] Agent completed successfully: Report Generator Agent
+[2026-06-25 23:50:57] [Report Generator Agent] [INFO] Report generated: JSON + PDF (C:\Users\nnama\OneDrive\Attachments\Desktop\mtech_2sem\NLP\newsproject\reports\news_report_20260625_235057.pdf)
+[2026-06-25 23:50:57] [Pipeline] [INFO] [Stage 6] Initializing Q&A Agent...
+[2026-06-25 23:50:57] [ModelManager] [INFO] Model unloaded: logistic_regression
+[2026-06-25 23:50:58] [ModelManager] [INFO] Model unloaded: tfidf_vectorizer
+[2026-06-25 23:50:58] [ModelManager] [INFO] Model unloaded: distilbert_sentiment
+[2026-06-25 23:50:58] [ModelManager] [INFO] Model unloaded: bart_summarizer
+[2026-06-25 23:50:59] [ModelManager] [INFO] Analysis models unloaded for Q&A mode.
+[2026-06-25 23:50:59] [News Q&A Agent] [INFO] Agent started: News Q&A Agent
+[2026-06-25 23:50:59] [News Q&A Agent] [INFO] Agent completed successfully: News Q&A Agent
+[2026-06-25 23:50:59] [News Q&A Agent] [INFO] Q&A Agent initialized and ready
+[2026-06-25 23:50:59] [Pipeline] [INFO] ============================================================
+[2026-06-25 23:50:59] [Pipeline] [INFO] PIPELINE COMPLETE
+[2026-06-25 23:50:59] [Pipeline] [INFO] System Health: 75%
+[2026-06-25 23:50:59] [Pipeline] [INFO] ============================================================
+[2026-06-26 00:01:37] [Pipeline] [INFO] ============================================================
+[2026-06-26 00:01:37] [Pipeline] [INFO] STARTING NEWS ANALYSIS PIPELINE
+[2026-06-26 00:01:37] [Pipeline] [INFO] ============================================================
+[2026-06-26 00:01:37] [Pipeline] [INFO] [Stage 1] Document Processing...
+[2026-06-26 00:01:37] [Document Processing Agent] [INFO] Agent started: Document Processing Agent
+[2026-06-26 00:01:37] [Document Processing Agent] [INFO] Agent completed successfully: Document Processing Agent
+[2026-06-26 00:01:37] [Document Processing Agent] [INFO] Processed document: 586 characters
+[2026-06-26 00:01:37] [Pipeline] [INFO] [Stage 2] Article Segmentation...
+[2026-06-26 00:01:37] [Article Segmentation Agent] [INFO] Agent started: Article Segmentation Agent
+[2026-06-26 00:01:37] [Article Segmentation Agent] [INFO] Attempting Gemini article segmentation
+[2026-06-26 00:01:39] [Article Segmentation Agent] [INFO] Gemini detected 1 article(s)
+[2026-06-26 00:01:39] [Article Segmentation Agent] [INFO] Agent completed successfully: Article Segmentation Agent
+[2026-06-26 00:01:39] [Article Segmentation Agent] [INFO] Segmented into 1 article(s)
+[2026-06-26 00:01:39] [Pipeline] [INFO] [Stage 3] Analysis (monitored by Agent 7)...
+[2026-06-26 00:01:39] [Pipeline] [INFO]   → Running Category Classification...
+[2026-06-26 00:01:39] [Category Classification Agent] [INFO] Agent started: Category Classification Agent
+[2026-06-26 00:01:39] [ModelManager] [INFO] Model loaded and cached: tfidf_vectorizer
+[2026-06-26 00:01:39] [ModelManager] [INFO] Model loaded and cached: logistic_regression
+[2026-06-26 00:01:39] [Category Classification Agent] [INFO] Agent completed successfully: Category Classification Agent
+[2026-06-26 00:01:39] [Pipeline] [INFO]   → Running Sentiment Analysis...
+[2026-06-26 00:01:39] [Sentiment Analysis Agent] [INFO] Agent started: Sentiment Analysis Agent
+[2026-06-26 00:01:39] [ModelManager] [INFO] Loading sentiment model: cardiffnlp/twitter-roberta-base-sentiment-latest
+[2026-06-26 00:01:41] [ModelManager] [INFO] Model loaded and cached: distilbert_sentiment
+[2026-06-26 00:01:41] [Sentiment Analysis Agent] [WARNING] DistilBERT confidence 68.2% below threshold 70%, but KEEPING result (DistilBERT at low confidence > VADER on news)
+[2026-06-26 00:01:41] [Sentiment Analysis Agent] [INFO] Agent completed successfully: Sentiment Analysis Agent
+[2026-06-26 00:01:41] [Pipeline] [INFO]   → Running Keyword Extraction...
+[2026-06-26 00:01:41] [Keyword Extraction Agent] [INFO] Agent started: Keyword Extraction Agent
+[2026-06-26 00:01:41] [Keyword Extraction Agent] [INFO] Agent completed successfully: Keyword Extraction Agent
+[2026-06-26 00:01:41] [Keyword Extraction Agent] [INFO] Extracted 10 keywords with TF-IDF
+[2026-06-26 00:01:41] [Pipeline] [INFO]   → Running Summarization...
+[2026-06-26 00:01:41] [Summarization Agent] [INFO] Agent started: Summarization Agent
+[2026-06-26 00:01:41] [ModelManager] [INFO] Loading BART summarizer: facebook/bart-large-cnn
+[2026-06-26 00:01:45] [ModelManager] [INFO] Model loaded and cached: bart_summarizer
+[2026-06-26 00:01:58] [Summarization Agent] [WARNING] Poor BART summary detected (16/99 words). Switching to TextRank.
+[2026-06-26 00:01:59] [Summarization Agent] [ERROR] BART failed: TextRank summary too similar to original article.. Attempting TextRank recovery.
+[2026-06-26 00:01:59] [Summarization Agent] [ERROR] Agent failed: Summarization Agent — Both BART and TextRank failed: TextRank summary too similar to original article. | TextRank summary too similar to original article.
+[2026-06-26 00:01:59] [Pipeline] [INFO] [Stage 4] Computing System Health...
+[2026-06-26 00:01:59] [Monitor Agent] [INFO] Agent started: Monitor Agent
+[2026-06-26 00:01:59] [Monitor Agent] [INFO] Agent completed successfully: Monitor Agent
+[2026-06-26 00:01:59] [Monitor Agent] [INFO] System Health Score: 75%
+[2026-06-26 00:01:59] [Pipeline] [INFO] [Stage 5] Generating Report...
+[2026-06-26 00:01:59] [Report Generator Agent] [INFO] Agent started: Report Generator Agent
+[2026-06-26 00:01:59] [PDFGenerator] [INFO] PDF report generated: C:\Users\nnama\OneDrive\Attachments\Desktop\mtech_2sem\NLP\newsproject\reports\news_report_20260626_000159.pdf
+[2026-06-26 00:01:59] [Report Generator Agent] [INFO] Agent completed successfully: Report Generator Agent
+[2026-06-26 00:01:59] [Report Generator Agent] [INFO] Report generated: JSON + PDF (C:\Users\nnama\OneDrive\Attachments\Desktop\mtech_2sem\NLP\newsproject\reports\news_report_20260626_000159.pdf)
+[2026-06-26 00:01:59] [Pipeline] [INFO] [Stage 6] Initializing Q&A Agent...
+[2026-06-26 00:01:59] [ModelManager] [INFO] Model unloaded: logistic_regression
+[2026-06-26 00:01:59] [ModelManager] [INFO] Model unloaded: tfidf_vectorizer
+[2026-06-26 00:02:00] [ModelManager] [INFO] Model unloaded: distilbert_sentiment
+[2026-06-26 00:02:00] [ModelManager] [INFO] Model unloaded: bart_summarizer
+[2026-06-26 00:02:00] [ModelManager] [INFO] Analysis models unloaded for Q&A mode.
+[2026-06-26 00:02:00] [News Q&A Agent] [INFO] Agent started: News Q&A Agent
+[2026-06-26 00:02:00] [ModelManager] [INFO] Loading Sentence Transformer: all-MiniLM-L6-v2
+[2026-06-26 00:02:03] [ModelManager] [INFO] Model loaded and cached: sentence_transformer
+[2026-06-26 00:02:03] [News Q&A Agent] [INFO] Agent completed successfully: News Q&A Agent
+[2026-06-26 00:02:03] [News Q&A Agent] [INFO] Q&A Agent initialized and ready
+[2026-06-26 00:02:03] [Pipeline] [INFO] ============================================================
+[2026-06-26 00:02:03] [Pipeline] [INFO] PIPELINE COMPLETE
+[2026-06-26 00:02:03] [Pipeline] [INFO] System Health: 75%
+[2026-06-26 00:02:03] [Pipeline] [INFO] ============================================================
+[2026-06-26 00:03:44] [Pipeline] [INFO] ============================================================
+[2026-06-26 00:03:44] [Pipeline] [INFO] STARTING NEWS ANALYSIS PIPELINE
+[2026-06-26 00:03:44] [Pipeline] [INFO] ============================================================
+[2026-06-26 00:03:44] [Pipeline] [INFO] [Stage 1] Document Processing...
+[2026-06-26 00:03:44] [Document Processing Agent] [INFO] Agent started: Document Processing Agent
+[2026-06-26 00:03:44] [Document Processing Agent] [INFO] Agent completed successfully: Document Processing Agent
+[2026-06-26 00:03:44] [Document Processing Agent] [INFO] Processed document: 586 characters
+[2026-06-26 00:03:44] [Pipeline] [INFO] [Stage 2] Article Segmentation...
+[2026-06-26 00:03:44] [Article Segmentation Agent] [INFO] Agent started: Article Segmentation Agent
+[2026-06-26 00:03:44] [Article Segmentation Agent] [INFO] Attempting Gemini article segmentation
+[2026-06-26 00:03:47] [Article Segmentation Agent] [INFO] Gemini detected 1 article(s)
+[2026-06-26 00:03:47] [Article Segmentation Agent] [INFO] Agent completed successfully: Article Segmentation Agent
+[2026-06-26 00:03:47] [Article Segmentation Agent] [INFO] Segmented into 1 article(s)
+[2026-06-26 00:03:47] [Pipeline] [INFO] [Stage 3] Analysis (monitored by Agent 7)...
+[2026-06-26 00:03:47] [Pipeline] [INFO]   → Running Category Classification...
+[2026-06-26 00:03:47] [Category Classification Agent] [INFO] Agent started: Category Classification Agent
+[2026-06-26 00:03:50] [Pipeline] [INFO] ============================================================
+[2026-06-26 00:03:50] [Pipeline] [INFO] STARTING NEWS ANALYSIS PIPELINE
+[2026-06-26 00:03:50] [Pipeline] [INFO] ============================================================
+[2026-06-26 00:03:50] [Pipeline] [INFO] [Stage 1] Document Processing...
+[2026-06-26 00:03:50] [Document Processing Agent] [INFO] Agent started: Document Processing Agent
+[2026-06-26 00:03:50] [Document Processing Agent] [INFO] Agent completed successfully: Document Processing Agent
+[2026-06-26 00:03:50] [Document Processing Agent] [INFO] Processed document: 586 characters
+[2026-06-26 00:03:50] [Pipeline] [INFO] [Stage 2] Article Segmentation...
+[2026-06-26 00:03:50] [Article Segmentation Agent] [INFO] Agent started: Article Segmentation Agent
+[2026-06-26 00:03:50] [Article Segmentation Agent] [INFO] Attempting Gemini article segmentation
+[2026-06-26 00:03:53] [Article Segmentation Agent] [INFO] Gemini detected 1 article(s)
+[2026-06-26 00:03:53] [Article Segmentation Agent] [INFO] Agent completed successfully: Article Segmentation Agent
+[2026-06-26 00:03:53] [Article Segmentation Agent] [INFO] Segmented into 1 article(s)
+[2026-06-26 00:03:53] [Pipeline] [INFO] [Stage 3] Analysis (monitored by Agent 7)...
+[2026-06-26 00:03:53] [Pipeline] [INFO]   → Running Category Classification...
+[2026-06-26 00:03:53] [Category Classification Agent] [INFO] Agent started: Category Classification Agent
+[2026-06-26 00:04:04] [ModelManager] [INFO] Model loaded and cached: tfidf_vectorizer
+[2026-06-26 00:04:04] [ModelManager] [INFO] Model loaded and cached: tfidf_vectorizer
+[2026-06-26 00:04:06] [ModelManager] [INFO] Model loaded and cached: logistic_regression
+[2026-06-26 00:04:06] [ModelManager] [INFO] Model loaded and cached: logistic_regression
+[2026-06-26 00:04:06] [Category Classification Agent] [INFO] Agent completed successfully: Category Classification Agent
+[2026-06-26 00:04:06] [Category Classification Agent] [INFO] Agent completed successfully: Category Classification Agent
+[2026-06-26 00:04:06] [Pipeline] [INFO]   → Running Sentiment Analysis...
+[2026-06-26 00:04:06] [Pipeline] [INFO]   → Running Sentiment Analysis...
+[2026-06-26 00:04:06] [Sentiment Analysis Agent] [INFO] Agent started: Sentiment Analysis Agent
+[2026-06-26 00:04:06] [Sentiment Analysis Agent] [INFO] Agent started: Sentiment Analysis Agent
+[2026-06-26 00:04:21] [ModelManager] [INFO] Loading sentiment model: cardiffnlp/twitter-roberta-base-sentiment-latest
+[2026-06-26 00:04:21] [ModelManager] [INFO] Loading sentiment model: cardiffnlp/twitter-roberta-base-sentiment-latest
+[2026-06-26 00:04:24] [ModelManager] [INFO] Model loaded and cached: distilbert_sentiment
+[2026-06-26 00:04:24] [Sentiment Analysis Agent] [WARNING] DistilBERT confidence 68.2% below threshold 70%, but KEEPING result (DistilBERT at low confidence > VADER on news)
+[2026-06-26 00:04:24] [Sentiment Analysis Agent] [INFO] Agent completed successfully: Sentiment Analysis Agent
+[2026-06-26 00:04:24] [Pipeline] [INFO]   → Running Keyword Extraction...
+[2026-06-26 00:04:24] [Keyword Extraction Agent] [INFO] Agent started: Keyword Extraction Agent
+[2026-06-26 00:04:24] [Keyword Extraction Agent] [INFO] Agent completed successfully: Keyword Extraction Agent
+[2026-06-26 00:04:24] [Keyword Extraction Agent] [INFO] Extracted 10 keywords with TF-IDF
+[2026-06-26 00:04:24] [Pipeline] [INFO]   → Running Summarization...
+[2026-06-26 00:04:24] [Summarization Agent] [INFO] Agent started: Summarization Agent
+[2026-06-26 00:04:24] [ModelManager] [INFO] Loading BART summarizer: facebook/bart-large-cnn
+[2026-06-26 00:04:28] [ModelManager] [INFO] Model loaded and cached: distilbert_sentiment
+[2026-06-26 00:04:29] [Sentiment Analysis Agent] [WARNING] DistilBERT confidence 68.2% below threshold 70%, but KEEPING result (DistilBERT at low confidence > VADER on news)
+[2026-06-26 00:04:29] [Sentiment Analysis Agent] [INFO] Agent completed successfully: Sentiment Analysis Agent
+[2026-06-26 00:04:29] [Pipeline] [INFO]   → Running Keyword Extraction...
+[2026-06-26 00:04:29] [Keyword Extraction Agent] [INFO] Agent started: Keyword Extraction Agent
+[2026-06-26 00:04:29] [Keyword Extraction Agent] [INFO] Agent completed successfully: Keyword Extraction Agent
+[2026-06-26 00:04:29] [Keyword Extraction Agent] [INFO] Extracted 10 keywords with TF-IDF
+[2026-06-26 00:04:29] [Pipeline] [INFO]   → Running Summarization...
+[2026-06-26 00:04:29] [Summarization Agent] [INFO] Agent started: Summarization Agent
+[2026-06-26 00:04:29] [ModelManager] [INFO] Loading BART summarizer: facebook/bart-large-cnn
+[2026-06-26 00:04:30] [ModelManager] [INFO] Model loaded and cached: bart_summarizer
+[2026-06-26 00:04:35] [ModelManager] [INFO] Model loaded and cached: bart_summarizer
+[2026-06-26 00:04:51] [Summarization Agent] [WARNING] Poor BART summary detected (16/99 words). Switching to TextRank.
+[2026-06-26 00:04:54] [Summarization Agent] [ERROR] BART failed: TextRank summary too similar to original article.. Attempting TextRank recovery.
+[2026-06-26 00:04:54] [Summarization Agent] [ERROR] Agent failed: Summarization Agent — Both BART and TextRank failed: TextRank summary too similar to original article. | TextRank summary too similar to original article.
+[2026-06-26 00:04:54] [Pipeline] [INFO] [Stage 4] Computing System Health...
+[2026-06-26 00:04:54] [Monitor Agent] [INFO] Agent started: Monitor Agent
+[2026-06-26 00:04:54] [Monitor Agent] [INFO] Agent completed successfully: Monitor Agent
+[2026-06-26 00:04:54] [Monitor Agent] [INFO] System Health Score: 75%
+[2026-06-26 00:04:54] [Pipeline] [INFO] [Stage 5] Generating Report...
+[2026-06-26 00:04:54] [Report Generator Agent] [INFO] Agent started: Report Generator Agent
+[2026-06-26 00:04:54] [PDFGenerator] [INFO] PDF report generated: C:\Users\nnama\OneDrive\Attachments\Desktop\mtech_2sem\NLP\newsproject\reports\news_report_20260626_000454.pdf
+[2026-06-26 00:04:54] [Report Generator Agent] [INFO] Agent completed successfully: Report Generator Agent
+[2026-06-26 00:04:54] [Report Generator Agent] [INFO] Report generated: JSON + PDF (C:\Users\nnama\OneDrive\Attachments\Desktop\mtech_2sem\NLP\newsproject\reports\news_report_20260626_000454.pdf)
+[2026-06-26 00:04:54] [Pipeline] [INFO] [Stage 6] Initializing Q&A Agent...
+[2026-06-26 00:04:54] [ModelManager] [INFO] Model unloaded: logistic_regression
+[2026-06-26 00:04:55] [ModelManager] [INFO] Model unloaded: tfidf_vectorizer
+[2026-06-26 00:04:55] [ModelManager] [INFO] Model unloaded: distilbert_sentiment
+[2026-06-26 00:04:56] [ModelManager] [INFO] Model unloaded: bart_summarizer
+[2026-06-26 00:04:56] [ModelManager] [INFO] Analysis models unloaded for Q&A mode.
+[2026-06-26 00:04:56] [News Q&A Agent] [INFO] Agent started: News Q&A Agent
+[2026-06-26 00:04:56] [Summarization Agent] [WARNING] Poor BART summary detected (16/99 words). Switching to TextRank.
+[2026-06-26 00:04:56] [Summarization Agent] [ERROR] BART failed: TextRank summary too similar to original article.. Attempting TextRank recovery.
+[2026-06-26 00:04:57] [Summarization Agent] [ERROR] Agent failed: Summarization Agent — Both BART and TextRank failed: TextRank summary too similar to original article. | TextRank summary too similar to original article.
+[2026-06-26 00:04:57] [Pipeline] [INFO] [Stage 4] Computing System Health...
+[2026-06-26 00:04:57] [Monitor Agent] [INFO] Agent started: Monitor Agent
+[2026-06-26 00:04:57] [Monitor Agent] [INFO] Agent completed successfully: Monitor Agent
+[2026-06-26 00:04:57] [Monitor Agent] [INFO] System Health Score: 75%
+[2026-06-26 00:04:57] [Pipeline] [INFO] [Stage 5] Generating Report...
+[2026-06-26 00:04:57] [Report Generator Agent] [INFO] Agent started: Report Generator Agent
+[2026-06-26 00:04:57] [PDFGenerator] [INFO] PDF report generated: C:\Users\nnama\OneDrive\Attachments\Desktop\mtech_2sem\NLP\newsproject\reports\news_report_20260626_000457.pdf
+[2026-06-26 00:04:57] [Report Generator Agent] [INFO] Agent completed successfully: Report Generator Agent
+[2026-06-26 00:04:57] [Report Generator Agent] [INFO] Report generated: JSON + PDF (C:\Users\nnama\OneDrive\Attachments\Desktop\mtech_2sem\NLP\newsproject\reports\news_report_20260626_000457.pdf)
+[2026-06-26 00:04:57] [Pipeline] [INFO] [Stage 6] Initializing Q&A Agent...
+[2026-06-26 00:04:57] [ModelManager] [INFO] Analysis models unloaded for Q&A mode.
+[2026-06-26 00:04:57] [News Q&A Agent] [INFO] Agent started: News Q&A Agent
+[2026-06-26 00:04:57] [ModelManager] [INFO] Loading Sentence Transformer: all-MiniLM-L6-v2
+[2026-06-26 00:04:57] [ModelManager] [INFO] Loading Sentence Transformer: all-MiniLM-L6-v2
+[2026-06-26 00:05:00] [ModelManager] [INFO] Model loaded and cached: sentence_transformer
+[2026-06-26 00:05:00] [News Q&A Agent] [INFO] Agent completed successfully: News Q&A Agent
+[2026-06-26 00:05:00] [News Q&A Agent] [INFO] Q&A Agent initialized and ready
+[2026-06-26 00:05:00] [Pipeline] [INFO] ============================================================
+[2026-06-26 00:05:00] [Pipeline] [INFO] PIPELINE COMPLETE
+[2026-06-26 00:05:00] [Pipeline] [INFO] System Health: 75%
+[2026-06-26 00:05:00] [Pipeline] [INFO] ============================================================
+[2026-06-26 00:05:01] [ModelManager] [INFO] Model loaded and cached: sentence_transformer
+[2026-06-26 00:05:01] [News Q&A Agent] [INFO] Agent completed successfully: News Q&A Agent
+[2026-06-26 00:05:01] [News Q&A Agent] [INFO] Q&A Agent initialized and ready
+[2026-06-26 00:05:01] [Pipeline] [INFO] ============================================================
+[2026-06-26 00:05:01] [Pipeline] [INFO] PIPELINE COMPLETE
+[2026-06-26 00:05:01] [Pipeline] [INFO] System Health: 75%
+[2026-06-26 00:05:01] [Pipeline] [INFO] ============================================================
+[2026-06-26 00:09:01] [Pipeline] [INFO] ============================================================
+[2026-06-26 00:09:01] [Pipeline] [INFO] STARTING NEWS ANALYSIS PIPELINE
+[2026-06-26 00:09:01] [Pipeline] [INFO] ============================================================
+[2026-06-26 00:09:01] [Pipeline] [INFO] [Stage 1] Document Processing...
+[2026-06-26 00:09:01] [Document Processing Agent] [INFO] Agent started: Document Processing Agent
+[2026-06-26 00:09:01] [Document Processing Agent] [INFO] Agent completed successfully: Document Processing Agent
+[2026-06-26 00:09:01] [Document Processing Agent] [INFO] Processed document: 586 characters
+[2026-06-26 00:09:01] [Pipeline] [INFO] [Stage 2] Article Segmentation...
+[2026-06-26 00:09:01] [Article Segmentation Agent] [INFO] Agent started: Article Segmentation Agent
+[2026-06-26 00:09:01] [Article Segmentation Agent] [INFO] Attempting Gemini article segmentation
+[2026-06-26 00:09:03] [Article Segmentation Agent] [INFO] Gemini detected 1 article(s)
+[2026-06-26 00:09:03] [Article Segmentation Agent] [INFO] Agent completed successfully: Article Segmentation Agent
+[2026-06-26 00:09:03] [Article Segmentation Agent] [INFO] Segmented into 1 article(s)
+[2026-06-26 00:09:03] [Pipeline] [INFO] [Stage 3] Analysis (monitored by Agent 7)...
+[2026-06-26 00:09:03] [Pipeline] [INFO]   → Running Category Classification...
+[2026-06-26 00:09:03] [Category Classification Agent] [INFO] Agent started: Category Classification Agent
+[2026-06-26 00:09:06] [ModelManager] [INFO] Model loaded and cached: tfidf_vectorizer
+[2026-06-26 00:09:06] [ModelManager] [INFO] Model loaded and cached: logistic_regression
+[2026-06-26 00:09:06] [Category Classification Agent] [INFO] Agent completed successfully: Category Classification Agent
+[2026-06-26 00:09:06] [Pipeline] [INFO]   → Running Sentiment Analysis...
+[2026-06-26 00:09:06] [Sentiment Analysis Agent] [INFO] Agent started: Sentiment Analysis Agent
+[2026-06-26 00:09:15] [ModelManager] [INFO] Loading sentiment model: cardiffnlp/twitter-roberta-base-sentiment-latest
+[2026-06-26 00:09:17] [ModelManager] [INFO] Model loaded and cached: distilbert_sentiment
+[2026-06-26 00:09:18] [Sentiment Analysis Agent] [WARNING] DistilBERT confidence 68.2% below threshold 70%, but KEEPING result (DistilBERT at low confidence > VADER on news)
+[2026-06-26 00:09:18] [Sentiment Analysis Agent] [INFO] Agent completed successfully: Sentiment Analysis Agent
+[2026-06-26 00:09:18] [Pipeline] [INFO]   → Running Keyword Extraction...
+[2026-06-26 00:09:18] [Keyword Extraction Agent] [INFO] Agent started: Keyword Extraction Agent
+[2026-06-26 00:09:18] [Keyword Extraction Agent] [INFO] Agent completed successfully: Keyword Extraction Agent
+[2026-06-26 00:09:18] [Keyword Extraction Agent] [INFO] Extracted 10 keywords with TF-IDF
+[2026-06-26 00:09:18] [Pipeline] [INFO]   → Running Summarization...
+[2026-06-26 00:09:18] [Summarization Agent] [INFO] Agent started: Summarization Agent
+[2026-06-26 00:09:18] [ModelManager] [INFO] Loading BART summarizer: facebook/bart-large-cnn
+[2026-06-26 00:09:22] [ModelManager] [INFO] Model loaded and cached: bart_summarizer
+[2026-06-26 00:09:33] [Summarization Agent] [WARNING] Poor BART summary detected (16/99 words). Switching to TextRank.
+[2026-06-26 00:09:33] [Summarization Agent] [ERROR] BART failed: TextRank summary too similar to original article.. Attempting TextRank recovery.
+[2026-06-26 00:09:34] [Summarization Agent] [ERROR] Agent failed: Summarization Agent — Both BART and TextRank failed: TextRank summary too similar to original article. | TextRank summary too similar to original article.
+[2026-06-26 00:09:34] [Pipeline] [INFO] [Stage 4] Computing System Health...
+[2026-06-26 00:09:34] [Monitor Agent] [INFO] Agent started: Monitor Agent
+[2026-06-26 00:09:34] [Monitor Agent] [INFO] Agent completed successfully: Monitor Agent
+[2026-06-26 00:09:34] [Monitor Agent] [INFO] System Health Score: 75%
+[2026-06-26 00:09:34] [Pipeline] [INFO] [Stage 5] Generating Report...
+[2026-06-26 00:09:34] [Report Generator Agent] [INFO] Agent started: Report Generator Agent
+[2026-06-26 00:09:34] [PDFGenerator] [INFO] PDF report generated: C:\Users\nnama\OneDrive\Attachments\Desktop\mtech_2sem\NLP\newsproject\reports\news_report_20260626_000934.pdf
+[2026-06-26 00:09:34] [Report Generator Agent] [INFO] Agent completed successfully: Report Generator Agent
+[2026-06-26 00:09:34] [Report Generator Agent] [INFO] Report generated: JSON + PDF (C:\Users\nnama\OneDrive\Attachments\Desktop\mtech_2sem\NLP\newsproject\reports\news_report_20260626_000934.pdf)
+[2026-06-26 00:09:34] [Pipeline] [INFO] [Stage 6] Initializing Q&A Agent...
+[2026-06-26 00:09:34] [ModelManager] [INFO] Model unloaded: logistic_regression
+[2026-06-26 00:09:34] [ModelManager] [INFO] Model unloaded: tfidf_vectorizer
+[2026-06-26 00:09:35] [ModelManager] [INFO] Model unloaded: distilbert_sentiment
+[2026-06-26 00:09:35] [ModelManager] [INFO] Model unloaded: bart_summarizer
+[2026-06-26 00:09:35] [ModelManager] [INFO] Analysis models unloaded for Q&A mode.
+[2026-06-26 00:09:35] [News Q&A Agent] [INFO] Agent started: News Q&A Agent
+[2026-06-26 00:09:36] [ModelManager] [INFO] Loading Sentence Transformer: all-MiniLM-L6-v2
+[2026-06-26 00:09:39] [ModelManager] [INFO] Model loaded and cached: sentence_transformer
+[2026-06-26 00:09:39] [News Q&A Agent] [INFO] Agent completed successfully: News Q&A Agent
+[2026-06-26 00:09:39] [News Q&A Agent] [INFO] Q&A Agent initialized and ready
+[2026-06-26 00:09:39] [Pipeline] [INFO] ============================================================
+[2026-06-26 00:09:39] [Pipeline] [INFO] PIPELINE COMPLETE
+[2026-06-26 00:09:39] [Pipeline] [INFO] System Health: 75%
+[2026-06-26 00:09:39] [Pipeline] [INFO] ============================================================
+[2026-06-26 00:37:09] [Pipeline] [INFO] ============================================================
+[2026-06-26 00:37:09] [Pipeline] [INFO] STARTING NEWS ANALYSIS PIPELINE
+[2026-06-26 00:37:09] [Pipeline] [INFO] ============================================================
+[2026-06-26 00:37:09] [Pipeline] [INFO] [Stage 1] Document Processing...
+[2026-06-26 00:37:09] [Document Processing Agent] [INFO] Agent started: Document Processing Agent
+[2026-06-26 00:37:09] [Document Processing Agent] [INFO] Agent completed successfully: Document Processing Agent
+[2026-06-26 00:37:09] [Document Processing Agent] [INFO] Processed document: 586 characters
+[2026-06-26 00:37:09] [Pipeline] [INFO] [Stage 2] Article Segmentation...
+[2026-06-26 00:37:09] [Article Segmentation Agent] [INFO] Agent started: Article Segmentation Agent
+[2026-06-26 00:37:09] [Article Segmentation Agent] [INFO] Attempting Gemini article segmentation
+[2026-06-26 00:37:12] [Article Segmentation Agent] [WARNING] Gemini segmentation failed: 503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.', 'status': 'UNAVAILABLE'}}
+[2026-06-26 00:37:12] [Article Segmentation Agent] [INFO] Switching to heuristic segmenter
+[2026-06-26 00:37:12] [Article Segmentation Agent] [INFO] Agent completed successfully: Article Segmentation Agent
+[2026-06-26 00:37:12] [Article Segmentation Agent] [INFO] Segmented into 1 article(s)
+[2026-06-26 00:37:12] [Pipeline] [INFO] [Stage 3] Analysis (monitored by Agent 7)...
+[2026-06-26 00:37:12] [Pipeline] [INFO]   → Running Category Classification...
+[2026-06-26 00:37:12] [Category Classification Agent] [INFO] Agent started: Category Classification Agent
+[2026-06-26 00:37:15] [ModelManager] [INFO] Model loaded and cached: tfidf_vectorizer
+[2026-06-26 00:37:15] [ModelManager] [INFO] Model loaded and cached: logistic_regression
+[2026-06-26 00:37:15] [Category Classification Agent] [INFO] Agent completed successfully: Category Classification Agent
+[2026-06-26 00:37:15] [Pipeline] [INFO]   → Running Sentiment Analysis...
+[2026-06-26 00:37:15] [Sentiment Analysis Agent] [INFO] Agent started: Sentiment Analysis Agent
+[2026-06-26 00:37:24] [ModelManager] [INFO] Loading sentiment model: cardiffnlp/twitter-roberta-base-sentiment-latest
+[2026-06-26 00:37:27] [ModelManager] [INFO] Model loaded and cached: distilbert_sentiment
+[2026-06-26 00:37:27] [Sentiment Analysis Agent] [WARNING] DistilBERT confidence 68.2% below threshold 70%, but KEEPING result (DistilBERT at low confidence > VADER on news)
+[2026-06-26 00:37:27] [Sentiment Analysis Agent] [INFO] Agent completed successfully: Sentiment Analysis Agent
+[2026-06-26 00:37:27] [Pipeline] [INFO]   → Running Keyword Extraction...
+[2026-06-26 00:37:27] [Keyword Extraction Agent] [INFO] Agent started: Keyword Extraction Agent
+[2026-06-26 00:37:27] [Keyword Extraction Agent] [INFO] Agent completed successfully: Keyword Extraction Agent
+[2026-06-26 00:37:27] [Keyword Extraction Agent] [INFO] Extracted 10 keywords with TF-IDF
+[2026-06-26 00:37:27] [Pipeline] [INFO]   → Running Summarization...
+[2026-06-26 00:37:27] [Summarization Agent] [INFO] Agent started: Summarization Agent
+[2026-06-26 00:37:27] [ModelManager] [INFO] Loading BART summarizer: facebook/bart-large-cnn
+[2026-06-26 00:37:31] [ModelManager] [INFO] Model loaded and cached: bart_summarizer
+[2026-06-26 00:37:42] [Summarization Agent] [INFO] Agent completed successfully: Summarization Agent
+[2026-06-26 00:37:42] [Pipeline] [INFO] [Stage 4] Computing System Health...
+[2026-06-26 00:37:42] [Monitor Agent] [INFO] Agent started: Monitor Agent
+[2026-06-26 00:37:42] [Monitor Agent] [INFO] Agent completed successfully: Monitor Agent
+[2026-06-26 00:37:42] [Monitor Agent] [INFO] System Health Score: 90%
+[2026-06-26 00:37:42] [Pipeline] [INFO] [Stage 5] Generating Report...
+[2026-06-26 00:37:42] [Report Generator Agent] [INFO] Agent started: Report Generator Agent
+[2026-06-26 00:37:42] [PDFGenerator] [INFO] PDF report generated: C:\Users\nnama\OneDrive\Attachments\Desktop\mtech_2sem\NLP\newsproject\reports\news_report_20260626_003742.pdf
+[2026-06-26 00:37:42] [Report Generator Agent] [INFO] Agent completed successfully: Report Generator Agent
+[2026-06-26 00:37:42] [Report Generator Agent] [INFO] Report generated: JSON + PDF (C:\Users\nnama\OneDrive\Attachments\Desktop\mtech_2sem\NLP\newsproject\reports\news_report_20260626_003742.pdf)
+[2026-06-26 00:37:42] [Pipeline] [INFO] [Stage 6] Initializing Q&A Agent...
+[2026-06-26 00:37:42] [ModelManager] [INFO] Model unloaded: logistic_regression
+[2026-06-26 00:37:43] [ModelManager] [INFO] Model unloaded: tfidf_vectorizer
+[2026-06-26 00:37:43] [ModelManager] [INFO] Model unloaded: distilbert_sentiment
+[2026-06-26 00:37:43] [ModelManager] [INFO] Model unloaded: bart_summarizer
+[2026-06-26 00:37:44] [ModelManager] [INFO] Analysis models unloaded for Q&A mode.
+[2026-06-26 00:37:44] [News Q&A Agent] [INFO] Agent started: News Q&A Agent
+[2026-06-26 00:37:44] [ModelManager] [INFO] Loading Sentence Transformer: all-MiniLM-L6-v2
+[2026-06-26 00:37:49] [ModelManager] [INFO] Model loaded and cached: sentence_transformer
+[2026-06-26 00:37:49] [News Q&A Agent] [INFO] Agent completed successfully: News Q&A Agent
+[2026-06-26 00:37:49] [News Q&A Agent] [INFO] Q&A Agent initialized and ready
+[2026-06-26 00:37:49] [Pipeline] [INFO] ============================================================
+[2026-06-26 00:37:49] [Pipeline] [INFO] PIPELINE COMPLETE
+[2026-06-26 00:37:49] [Pipeline] [INFO] System Health: 90%
+[2026-06-26 00:37:49] [Pipeline] [INFO] ============================================================
+[2026-06-26 00:42:58] [ModelManager] [INFO] Loading QA model: deepset/roberta-base-squad2
+[2026-06-26 00:43:00] [ModelManager] [INFO] Model loaded and cached: qa_pipeline
+[2026-06-26 00:43:01] [News Q&A Agent] [INFO] Low QA confidence (21.19%), switching to Gemini backup
